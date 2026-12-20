@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf5);--mut:light-dark(#5b5a66,#a3a1b5);--acc:light-dark(#1d2bd8,#8a93ff);--line:light-dark(#e6e6ee,#262840);--card:light-dark(#f4f5fa,#151728)}
+:root{color-scheme:dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf5);--mut:light-dark(#5b5a66,#a3a1b5);--acc:light-dark(#1d2bd8,#8a93ff);--line:light-dark(#e6e6ee,#262840);--card:light-dark(#f4f5fa,#151728)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
@@ -73,7 +73,7 @@ body[data-v=readout] .ticker.on{display:block}
 .contact{padding-bottom:220px}
 .contact p{font-size:clamp(20px,3vw,28px);margin:0;line-height:1.4}
 .contact a{text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:4px}
-.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;align-items:center;background:#111;color:#fff;padding:5px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 16px);overflow-x:auto}
+.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;align-items:center;background:#111;color:#fff;padding:5px;border:1px solid #2c2f4a;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 16px);overflow-x:auto}
 .switch a{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;flex:none}
 .switch a[aria-current=page]{background:#fff;color:#111}
 .switch a.old{color:#aaa;font-weight:400}
@@ -184,7 +184,7 @@ function drawCreature(c,tx,ty){
   c.fillStyle=acc;c.beginPath();c.arc(C.x,C.y,13,0,7);c.fill();
   const a=Math.atan2(ty-C.y,tx-C.x);C.lookX+=(Math.cos(a)-C.lookX)*.2;C.lookY+=(Math.sin(a)-C.lookY)*.2;
   const px=-Math.sin(C.h),py=Math.cos(C.h);
-  for(const s of [-1,1]){const ex=C.x+Math.cos(C.h)*4+px*s*5,ey=C.y+Math.sin(C.h)*4+py*s*5;c.fillStyle=bg;c.beginPath();c.arc(ex,ey,3.8,0,7);c.fill();c.fillStyle='#14110f';c.beginPath();c.arc(ex+C.lookX*1.6,ey+C.lookY*1.6,1.9,0,7);c.fill()}}
+  for(const s of [-1,1]){const ex=C.x+Math.cos(C.h)*4+px*s*5,ey=C.y+Math.sin(C.h)*4+py*s*5;c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,3.8,0,7);c.fill();c.fillStyle='#14110f';c.beginPath();c.arc(ex+C.lookX*1.6,ey+C.lookY*1.6,1.9,0,7);c.fill()}}
 function brackets(c,r,pad,len){const L=r.left-pad,T=r.top-pad,R=r.right+pad,B=r.bottom+pad;c.beginPath();
   c.moveTo(L,T+len);c.lineTo(L,T);c.lineTo(L+len,T);c.moveTo(R-len,T);c.lineTo(R,T);c.lineTo(R,T+len);
   c.moveTo(R,B-len);c.lineTo(R,B);c.lineTo(R-len,B);c.moveTo(L+len,B);c.lineTo(L,B);c.lineTo(L,B-len);c.stroke()}

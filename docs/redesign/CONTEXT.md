@@ -6,6 +6,8 @@ Ben wants to redo how his personal site looks and feels. He's keeping the conten
 
 ## How Ben wants to work
 
+- **Dark only.** Darker colours, no light mode (said Dec 20).
+
 - Show ideas as quick visual or interactive prototypes first. Ben chooses, then we build.
 - He wants it **bold but skimmable**: the concept can carry the whole look, but a recruiter must still find the resume, experience and projects within a few seconds.
 - He prefers **clean but crafted, weird/experimental, and something to play with.**
