@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** still exploring (Round 6). **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
+**Status:** Round 7, full-homepage mock-up; build next if approved. **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
 
 ## How Ben wants to work
 
@@ -64,7 +64,20 @@ File: [`prototypes/round6.html`](prototypes/round6.html), dark only, no tabs.
 - Wires to everything it's weighing. The focus gets bright corner brackets; anything else above 20% gets faint ones. Brackets ease in and out.
 - Readout: a 264 px glass box docked to the page's left margin at the bottom. A live dot, the top 3 things with thin bars and percentages, and its one-line thought in serif italics. Collapsible. Full width on phones.
 
-**Waiting on Ben:** how Round 6 feels, especially the box's size and position.
+**Ben's verdict (Dec 20):** loves the worm, the attention and the box. Next: make the rest of the site match while keeping what the current homepage has (Spotify, GitHub contributions, easy video-demo links).
+
+### Round 7 (current): the full homepage, dark, with the worm
+File: [`prototypes/round7.html`](prototypes/round7.html). Same creature and box as Round 6, laid over everything on today's `app/page.tsx`:
+- Sticky nav (Projects, Experience, About, Resume).
+- Hero: open-to-work badge, name, one-line intro, "now: Magnet Forensics" line, Spotify now-playing card (sample data; the real build uses `components/SpotifyStatus` and `/api/spotify`), View projects / Resume buttons, GitHub / LinkedIn / email icons, photo on the right.
+- Project demos: 4 video cards with a red play button that open YouTube (Mario Kart, Relay311, Reservely, NephroRx).
+- Selected projects (4 more) with tags and "All 15 projects →".
+- Experience rows with Report links for RBC and Magnet.
+- GitHub contribution graph (sample data, recoloured to the accent; the real build uses `/api/github`).
+- "Say hi" footer.
+- Every card, link and widget has a one-liner, so the worm reacts to all of it. Once you scroll past the hero, the box shrinks to just its thought.
+
+**Next step if Ben approves:** build it into the Next.js app (a client `<Creature>` component with a fixed canvas, plus the attention box), restyle the homepage, then bring Projects, Experience and About into the same style.
 
 ## Content facts used (verified from the repo)
 - CS at the University of Guelph, statistics minor. Open to internship and co-op roles.

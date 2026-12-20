@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio prototype, round 7: full homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c14;--ink:#eceaf5;--mut:#9a98ad;--dim:#6b6a80;--acc:#8a93ff;--line:#23253a;--card:#141626;--card2:#191b2e;--go:#4ade80;--sp:#1ed760}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mono{font-family:'IBM Plex Mono',monospace}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* nav */
+.top{position:sticky;top:0;z-index:14;background:rgba(11,12,20,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.top b{font-weight:600;font-size:17px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.top nav a{text-decoration:none;color:var(--mut);padding:8px 0;font-size:15px}
+.top nav a:hover{color:var(--ink)}
+.top nav a.btn{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:500}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;min-height:calc(88svh - 70px);padding-top:24px;padding-bottom:48px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto;gap:32px}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--mut);text-decoration:none}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+h1{font:600 clamp(46px,6.4vw,88px)/.98 'IBM Plex Sans',sans-serif;letter-spacing:-2.5px;margin:22px 0 14px}
+.sub{font-size:clamp(17px,1.5vw,20px);color:var(--mut);margin:0 0 6px}
+.sub b{color:var(--ink);font-weight:500}
+.now{font:13.5px 'IBM Plex Mono',monospace;color:var(--dim);margin:0 0 26px}
+.now a{color:var(--mut)}
+/* spotify */
+.spot{display:flex;align-items:center;gap:14px;max-width:460px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:border-color .2s}
+.spot:hover{border-color:#34375a}
+.spot .art{width:64px;height:64px;border-radius:8px;flex:none;background:linear-gradient(135deg,#3b3f8f,#8a93ff 55%,#f0a6ca)}
+.spot small{display:flex;align-items:center;gap:7px;color:var(--sp);font:600 11px 'IBM Plex Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.spot b{display:block;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot span.ar{display:block;color:var(--mut);font-size:14px}
+.spot .go{margin-left:auto;color:var(--dim);flex:none;padding-right:4px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.eq i{width:2.5px;background:var(--sp);border-radius:1px;animation:eq .9s infinite ease-in-out alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:11px}}
+/* ctas */
+.ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.cta.pri{background:var(--acc);color:#0b0c14;border-color:var(--acc)}
+.cta.pri:hover{background:#a3aaff}
+.cta.alt:hover{background:var(--card)}
+.soc{display:flex;gap:2px;margin-left:6px}
+.soc a{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--mut)}
+.soc a:hover{background:var(--card);color:var(--ink)}
+.photo{position:relative}
+.photo img{width:100%;max-width:380px;display:block;margin-left:auto;border-radius:20px;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92)}
+.photo figcaption{max-width:380px;margin:10px 0 0 auto;font:12.5px 'IBM Plex Mono',monospace;color:var(--dim)}
+@media(max-width:900px){.photo img,.photo figcaption{margin-left:0;max-width:320px}}
+/* sections */
+.sec{padding-top:88px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:24px}
+.lbl{font:12px 'IBM Plex Mono',monospace;color:var(--acc);text-transform:uppercase;letter-spacing:.1em}
+.sh h2{font:600 clamp(28px,3.4vw,38px)/1.1 'IBM Plex Sans',sans-serif;margin:6px 0 0;letter-spacing:-.6px}
+.sh p{margin:6px 0 0;color:var(--mut)}
+.more{color:var(--acc);font-weight:500;text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline}
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.demo{display:block;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.demo:hover{border-color:#34375a;transform:translateY(-2px)}
+.demo .thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.demo .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.8)}
+.demo .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.demo .play span{width:48px;height:48px;border-radius:50%;background:#e62117;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.demo .meta{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-size:15px}
+.demo .meta b{font-weight:600}
+.demo .meta span{color:var(--dim);font:13px 'IBM Plex Mono',monospace}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.pc div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h3{margin:0;font-size:18px;font-weight:600;line-height:1.2}
+.pc p{margin:0;color:var(--mut);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:12px 'IBM Plex Mono',monospace;color:var(--mut);background:var(--card2);border-radius:6px;padding:2px 7px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto!important;padding-top:6px}
+.links a{color:var(--acc);font-weight:500;font-size:15px}
+/* experience */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1.1fr) 90px;gap:4px 20px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row span{color:var(--mut)}.row b{font-weight:600;font-size:17px}
+.row a{color:var(--acc);font-size:14px;font-weight:500}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+/* github */
+.gh{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 18px 14px;transition:border-color .2s}
+.gh:hover{border-color:#34375a}
+.gh p{margin:0 0 14px;color:var(--mut);font-size:15px}.gh p b{color:var(--ink)}
+.ghs{overflow-x:auto;padding-bottom:4px}
+.ghg{display:grid;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(53,minmax(0,1fr));grid-auto-flow:column;gap:3px;width:100%;min-width:640px}
+.ghg i{border-radius:2px;display:block;aspect-ratio:1}
+.ghl{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;font:11.5px 'IBM Plex Mono',monospace;color:var(--dim)}
+.ghl span{display:flex;gap:4px;align-items:center}.ghl span i{width:11px;height:11px;border-radius:2px;display:block}
+/* footer */
+.foot{padding:96px 0 220px}
+.foot h2{font:600 clamp(30px,4.4vw,52px)/1.05 'IBM Plex Sans',sans-serif;letter-spacing:-1px;margin:0 0 14px}
+.foot p{margin:0;font-size:clamp(18px,2vw,22px);color:var(--mut)}
+.foot p a{color:var(--ink);text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.sample{font:12px 'IBM Plex Mono',monospace;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:7px}html{scroll-behavior:auto}}
+/* the readout box: small, docked to the page's left margin */
+.rbox{position:fixed;left:max(4vw,16px);bottom:20px;z-index:16;width:264px;background:rgba(14,15,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;font:12.5px/1.4 'IBM Plex Mono',monospace;color:var(--mut);overflow:hidden}
+.rh{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-bottom:1px solid var(--line)}
+.rh .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(138,147,255,.18);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.rh .lbl{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.rh .doing{margin-left:auto;display:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.rh button{margin-left:auto;width:24px;height:24px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:6px;font-size:15px;line-height:1;flex:none}
+.rh button:hover{background:var(--card);color:var(--ink)}
+.rb{padding:8px 12px 12px}
+.rb[hidden]{display:none}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:3px 8px;padding:4px 0}
+.rr span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.rr i{grid-column:1/-1;height:2px;background:var(--line);border-radius:1px;display:block}
+.rr i u{display:block;height:100%;background:var(--mut);border-radius:1px;transition:width .18s ease-out}
+.rr.hi{color:var(--ink)}.rr.hi i u{background:var(--acc)}
+.th{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font:italic 14.5px/1.4 'IBM Plex Serif',serif;color:var(--ink);min-height:41px}
+@media(prefers-reduced-motion:reduce){.rh .dot{animation:none}}
+@media(max-width:640px){.rbox{left:12px;right:12px;width:auto;bottom:12px}}
+.older{position:fixed;right:max(4vw,16px);bottom:20px;z-index:16;margin:0;padding:6px 10px;border-radius:8px;background:rgba(14,15,26,.82);border:1px solid var(--line);font:12px 'IBM Plex Mono',monospace;color:var(--mut)}
+.older a{color:var(--mut)}
+.rbox.compact #r-rows,.rbox.compact .th{display:none}
+.rbox.compact .th.keep{display:block;margin:0;padding:0;border:0;min-height:0;font-size:13.5px}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top" id="top"><div class="wrap"><b>Ben Probert</b><nav>
+  <a href="#projects" data-name="Projects link" data-th="Projects. The good stuff.">Projects</a>
+  <a href="#experience" data-name="Experience link" data-th="Magnet, RBC, a stealth startup. Busy year.">Experience</a>
+  <a href="#about" data-name="About link" data-th="Ref, ump, hockey player. Also codes.">About</a>
+  <a class="btn" href="#" data-name="Resume button" data-th="The resume. Bold move. I respect it.">Resume</a></nav></div></header>
+
+<main>
+<section class="wrap hero" id="about">
+  <div>
+    <a class="badge" href="mailto:bprobert@uoguelph.ca" data-name="Open-to-work badge" data-th="He's looking for a co-op. Just saying."><i></i>Open to internship &amp; co-op roles</a>
+    <h1>Ben Probert</h1>
+    <p class="sub"><b>CS at the University of Guelph</b>, statistics minor. I build AI agents, full-stack apps and games.</p>
+    <p class="now">now: software developer co-op @ <a href="#experience">Magnet Forensics</a></p>
+    <a class="spot" href="#" data-name="Spotify" data-th="He's got music on. Good taste, probably.">
+      <span class="art" aria-hidden="true"></span>
+      <span style="min-width:0"><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.73-6.38-2.12-10.57-1.16a.75.75 0 1 1-.33-1.46c4.58-1.05 8.51-.6 11.69 1.34.35.22.46.68.24 1.03Zm1.47-3.26a.94.94 0 0 1-1.29.31c-3.23-1.98-8.16-2.55-11.98-1.39a.94.94 0 1 1-.55-1.79c4.37-1.33 9.8-.69 13.51 1.58.44.27.58.85.31 1.29Zm.13-3.4C15.22 8.34 8.83 8.12 5.13 9.25a1.12 1.12 0 1 1-.65-2.14c4.25-1.29 11.31-1.03 15.76 1.61a1.12 1.12 0 0 1-1.14 1.92Z"/></svg>Now playing <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></small>
+        <b>Song title</b><span class="ar">Artist · sample, live on the real site</span></span>
+      <span class="go" aria-hidden="true">↗</span></a>
+    <div class="ctas">
+      <a class="cta pri" href="#projects" data-name="View projects button" data-th="Fifteen projects. Start with the Mario Kart one.">View projects</a>
+      <a class="cta alt" href="#" data-name="Resume (hero)" data-th="One page. He kept it tight.">Resume</a>
+      <span class="soc">
+        <a href="https://github.com/Benguin25" target="_blank" rel="noopener" aria-label="GitHub" data-name="GitHub icon" data-th="Commits most days. See below."><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.6 0-12 5.4-12 12 0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.8 18 5.1 18 5.1c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12c0-6.6-5.4-12-12-12z"/></svg></a>
+        <a href="https://www.linkedin.com/in/benjamin-probert/" target="_blank" rel="noopener" aria-label="LinkedIn" data-name="LinkedIn icon" data-th="The professional version of him."><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+        <a href="mailto:bprobert@uoguelph.ca" aria-label="Email" data-name="Email icon" data-th="Say hi. He answers."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 4.3a2 2 0 0 0 2.2 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg></a>
+      </span>
+    </div>
+  </div>
+  <figure class="photo" style="margin:0" data-name="His photo" data-th="That's him. At the Reservely booth.">
+    <img src="../../../public/images/goodImage6.jpg" alt="Ben Probert at the Reservely booth">
+    <figcaption>↑ at the Reservely booth</figcaption>
+  </figure>
+</section>
+
+<section class="wrap sec" id="demos">
+  <div class="sh"><div><span class="lbl">watch</span><h2>Project demos</h2><p>Quick walkthroughs. Each one opens on YouTube.</p></div><a class="more" href="#projects">All projects →</a></div>
+  <div class="demos" id="demo-grid"></div>
+</section>
+
+<section class="wrap sec" id="projects">
+  <div class="sh"><div><span class="lbl">build</span><h2>Selected projects</h2></div><a class="more" href="#">All 15 projects →</a></div>
+  <div class="pgrid" id="proj-grid"></div>
+</section>
+
+<section class="wrap sec" id="experience">
+  <div class="sh"><div><span class="lbl">work</span><h2>Experience</h2></div><a class="more" href="#">Full history →</a></div>
+  <div class="rows" id="exp-rows"></div>
+</section>
+
+<section class="wrap sec" id="github">
+  <div class="sh"><div><span class="lbl">code</span><h2>GitHub activity</h2></div><a class="more" href="https://github.com/Benguin25" target="_blank" rel="noopener">@Benguin25 ↗</a></div>
+  <a class="gh" href="https://github.com/Benguin25" target="_blank" rel="noopener" data-name="GitHub graph" data-th="A year of commits. He doesn't take many days off.">
+    <p><b id="gh-total">–</b> contributions in the last year <span class="sample">(sample data; live on the real site)</span></p>
+    <div class="ghs"><div class="ghg" id="gh-grid" role="img" aria-label="GitHub contribution graph, sample data"></div></div>
+    <div class="ghl"><span>Jan → Dec</span><span>less <i style="background:#1a1c2e"></i><i style="background:#2b2f6b"></i><i style="background:#4a52b8"></i><i style="background:#6b74f0"></i><i style="background:#a3aaff"></i> more</span></div>
+  </a>
+</section>
+
+<section class="wrap foot" id="contact">
+  <h2>Say hi.</h2>
+  <p><a href="mailto:bprobert@uoguelph.ca" data-name="Email" data-th="Say hi. He answers.">bprobert@uoguelph.ca</a> · <a href="https://github.com/Benguin25" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/benjamin-probert/" target="_blank" rel="noopener">LinkedIn</a></p>
+</section>
+</main>
+
+<aside class="rbox" aria-label="What the creature is paying attention to, live">
+  <div class="rh"><span class="dot" aria-hidden="true"></span><span class="lbl" style="color:inherit">attention</span><span class="doing" id="r-doing"></span><button id="r-min" aria-label="Minimize" aria-expanded="true">–</button></div>
+  <div class="rb" id="r-body"><div id="r-rows"></div><p class="th" id="r-th">Just following you around.</p></div>
+</aside>
+<p class="older">older rounds: <a href="round6.html">6</a> · <a href="round5.html">5</a> · <a href="index.html">4</a></p>
+
+<script>
+{
+const IMG='../../../public/images/',YT='https://youtu.be/',GH='https://github.com/';
+const D=[['Mario Kart Wii AI','img/mk.png','WBZlRaRTnds','16,197 races. Watch it nearly win.'],['Relay311',IMG+'relay311.png','Q77brk22QoM','Call in a pothole, get a ticket.'],['Reservely',IMG+'goodImage6.jpg','USoM37xQ0Oc','The startup. Real restaurants use it.'],['NephroRx',IMG+'nephrorx.png','Yyc4ZI_9fSk','3D kidneys from an MRI. At a hackathon.']];
+document.getElementById('demo-grid').innerHTML=D.map(d=>`<a class="demo" href="${YT+d[2]}" target="_blank" rel="noopener" data-name="${d[0]} demo" data-th="${d[3]}"><div class="thumb"><img src="${d[1]}" alt="" loading="lazy"><div class="play"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div><div class="meta"><b>${d[0]}</b><span>demo ↗</span></div></a>`).join('');
+const P=[['Ashwood',IMG+'ashwood.png','Severity-ranked ER triage. Claude extracts clinical findings; a CTAS rules engine sets priority with an auditable explanation.',['Claude','Next.js','Rules engine'],[['Code',GH+'Benguin25/ashwood']],'The AI reads symptoms, the rules decide who goes first.'],
+ ['Board at Work',IMG+'boardatwork.png','Six daily puzzles disguised as workplace apps, sharing one engine. 451 unit tests and 66 end-to-end tests.',['TypeScript','React','Playwright'],[['Code',GH+'Benguin25/boardatwork']],'Puzzles that look like work. Your boss will never know.'],
+ ['Bardown Hero',IMG+'bardownhero.png','Arcade hockey for mobile. Swipe to pass, bank and shoot through a 32-level career with reactive goalies and powerups.',['Mobile','Game dev'],[['Code',GH+'Benguin25/bardown-hero']],'Hockey, but the puck curves like it means it.'],
+ ['Wii Sports CV Bot',IMG+'wiisportscv.png','OpenCV tracks the pitch in Wii Sports Home Run Derby and swings automatically, with a live calibration overlay.',['Python','OpenCV'],[['Code',GH+'Benguin25/wiiSportsScript']],'A bot that never misses a fastball. Feels like cheating.']];
+document.getElementById('proj-grid').innerHTML=P.map(p=>`<article class="pc" data-name="${p[0]}" data-th="${p[5]}"><img src="${p[1]}" alt="" loading="lazy"><div><h3>${p[0]}</h3><p>${p[2]}</p><p class="tags">${p[3].map(t=>`<span>${t}</span>`).join('')}</p><p class="links">${p[4].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</p></div></article>`).join('');
+const X=[['Fall 2026','Magnet Forensics','Software Developer Co-op','Report','Turns out a timestamp can mean three different things.'],['Summer 2026','RBC','GenAI Engineer Intern','Report','Making AI answers you can actually trust.'],['Spring 2026','Stealth startup (a16z)','Spatial Data Associate'],['2025','Code Ninjas','Lead Coding Instructor'],['2019 – now','OMHA · MDBA','Hockey referee, baseball umpire']];
+document.getElementById('exp-rows').innerHTML=X.map(x=>`<div class="row"${x[4]?` data-name="${x[1]} report" data-th="${x[4]}"`:''}><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span>${x[3]?`<a href="#">${x[3]} →</a>`:'<span></span>'}</div>`).join('');
+// sample contribution graph (seeded, so it looks the same every load)
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const lv=['#1a1c2e','#2b2f6b','#4a52b8','#6b74f0','#a3aaff'];let tot=0,cells='';
+for(let w=0;w<53;w++)for(let d=0;d<7;d++){const busy=.35+.35*Math.sin(w/6)+(d>0&&d<6?.2:-.15);const r=rnd();let n=r<busy*.75?Math.floor(rnd()*rnd()*14)+1:0;tot+=n;const l=n?Math.min(4,1+Math.floor(n/3.5)):0;cells+=`<i style="background:${lv[l]}"></i>`}
+document.getElementById('gh-grid').innerHTML=cells;document.getElementById('gh-total').textContent=tot.toLocaleString();
+const topEl=document.getElementById('top');addEventListener('scroll',()=>topEl.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+let cc={},ct=0;const col=v=>{const n=performance.now();if(n-ct>1000){cc={};ct=n}if(!cc[v]){probe.style.color=`var(${v})`;cc[v]=getComputedStyle(probe).color}return cc[v]};
+function fit(cv,w,h){const d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+
+/* ---------- pointer ---------- */
+const M={x:innerWidth*.6,y:innerHeight*.45,t:-1e9,over:null};
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now()},{passive:true});
+addEventListener('pointerover',e=>{M.over=e.target.closest&&e.target.closest('[data-th]')});
+let wt=0;
+function cursorPt(now,dt){if(now-M.t<2500)return[M.x,M.y];wt+=dt;return[innerWidth*(.55+.3*Math.sin(wt*.45)),innerHeight*(.5+.25*Math.sin(wt*.7+1))]}
+
+/* ---------- attention: score everything in view, shares add up to 100% ---------- */
+let cur=null;
+function attend(now,dt){
+  const [cx,cy]=cursorPt(now,dt);
+  const items=[{id:'cursor',name:'You',kind:'cursor',s:1,pt:[cx,cy],th:'Just following you around.'}];
+  for(const el of document.querySelectorAll('[data-th]')){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)continue;
+    const nx=Math.min(Math.max(cx,r.left),r.right),ny=Math.min(Math.max(cy,r.top),r.bottom),d=Math.hypot(cx-nx,cy-ny),hov=M.over===el;
+    items.push({id:el.dataset.name,name:el.dataset.name,kind:'thing',el,r,s:hov?6:2.2*Math.exp(-d/160),th:el.dataset.th})}
+  const sum=items.reduce((a,b)=>a+b.s,0);items.forEach(i=>i.w=i.s/sum);items.sort((a,b)=>b.w-a.w);
+  const best=items[0],held=cur&&items.find(i=>i.id===cur);
+  if(!held||best.w>held.w+.12||held.w<.15)cur=best.id;
+  return{items,focus:items.find(i=>i.id===cur)||best}}
+
+/* ---------- the creature ---------- */
+const fx=document.getElementById('fx');let cfx=null,vw=0,vh=0;
+const C={x:innerWidth*.7,y:innerHeight*.6,vx:0,vy:0,h:Math.PI,v:0,seg:[],lookX:0,lookY:0};
+for(let i=0;i<11;i++)C.seg.push([C.x+i*9,C.y]);
+function steer(tx,ty,dt,maxS){const dx=tx-C.x,dy=ty-C.y,d=Math.hypot(dx,dy)||1,sp=maxS*Math.min(1,d/170);let ax=dx/d*sp-C.vx,ay=dy/d*sp-C.vy;const f=Math.hypot(ax,ay),lim=1800*dt;if(f>lim){ax*=lim/f;ay*=lim/f}C.vx+=ax;C.vy+=ay;C.x+=C.vx*dt;C.y+=C.vy*dt;C.v=Math.hypot(C.vx,C.vy);if(C.v>8)C.h=Math.atan2(C.vy,C.vx)}
+function body(){C.seg[0]=[C.x,C.y];for(let i=1;i<C.seg.length;i++){const p=C.seg[i-1],s=C.seg[i],dx=p[0]-s[0],dy=p[1]-s[1],d=Math.hypot(dx,dy)||1,L=i===1?12:8;if(d>L){s[0]+=dx*(d-L)/d;s[1]+=dy*(d-L)/d}}}
+function drawCreature(c,tx,ty){
+  const acc=col('--acc'),n=C.seg.length;
+  for(let i=n-1;i>=1;i--){const [x,y]=C.seg[i];c.globalAlpha=.25+.6*(1-i/n);c.fillStyle=acc;c.beginPath();c.arc(x,y,3+9*(1-i/n),0,7);c.fill()}c.globalAlpha=1;
+  c.fillStyle=acc;c.beginPath();c.arc(C.x,C.y,13,0,7);c.fill();
+  const a=Math.atan2(ty-C.y,tx-C.x);C.lookX+=(Math.cos(a)-C.lookX)*.2;C.lookY+=(Math.sin(a)-C.lookY)*.2;
+  const px=-Math.sin(C.h),py=Math.cos(C.h);
+  for(const s of [-1,1]){const ex=C.x+Math.cos(C.h)*4+px*s*5,ey=C.y+Math.sin(C.h)*4+py*s*5;c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,3.8,0,7);c.fill();c.fillStyle='#0b0c14';c.beginPath();c.arc(ex+C.lookX*1.6,ey+C.lookY*1.6,1.9,0,7);c.fill()}}
+function brackets(c,r,pad,len){const L=r.left-pad,T=r.top-pad,R=r.right+pad,B=r.bottom+pad;c.beginPath();
+  c.moveTo(L,T+len);c.lineTo(L,T);c.lineTo(L+len,T);c.moveTo(R-len,T);c.lineTo(R,T);c.lineTo(R,T+len);
+  c.moveTo(R,B-len);c.lineTo(R,B);c.lineTo(R-len,B);c.moveTo(L+len,B);c.lineTo(L,B);c.lineTo(L,B-len);c.stroke()}
+function anchor(it){if(it.kind!=='thing')return it.pt;const r=it.r;return[Math.min(Math.max(C.x,r.left),r.right),Math.min(Math.max(C.y,r.top),r.bottom)]}
+const doing=f=>f.kind==='cursor'?'following you':'→ '+f.name;
+
+/* ---------- wires ---------- */
+const BR={};// bracket fade per element, so highlights ease in and out
+function drawWires(c,items,focus,dt){
+  const acc=col('--acc'),ink=col('--ink');c.lineCap='round';
+  for(const it of items){if(it.w<.03)continue;const [ax,ay]=anchor(it);c.strokeStyle=acc;c.globalAlpha=.12+.7*it.w;c.lineWidth=.75+3.5*it.w;c.beginPath();c.moveTo(C.x,C.y);c.lineTo(ax,ay);c.stroke();
+    c.globalAlpha=.4+.6*it.w;c.fillStyle=acc;c.beginPath();c.arc(ax,ay,2+2*it.w,0,7);c.fill();c.globalAlpha=1}
+  // brackets: full on the focus, faint on anything else it's weighing
+  const seen=new Set();
+  for(const it of items){if(it.kind!=='thing')continue;seen.add(it.id);const goal=it===focus?1:it.w>.2?.3:0;BR[it.id]=(BR[it.id]||0)+(goal-(BR[it.id]||0))*Math.min(1,dt*10);
+    const a=BR[it.id];if(a<.02)continue;c.globalAlpha=a;c.strokeStyle=it===focus?ink:acc;c.lineWidth=1.5;brackets(c,it.r,6+4*a,10+6*a);c.globalAlpha=1}
+  for(const k in BR)if(!seen.has(k))delete BR[k]}
+
+/* ---------- readout box ---------- */
+const rRows=document.getElementById('r-rows'),rTh=document.getElementById('r-th'),rBody=document.getElementById('r-body'),rMin=document.getElementById('r-min');
+rMin.onclick=()=>{rBody.hidden=!rBody.hidden;rMin.textContent=rBody.hidden?'+':'–';rMin.setAttribute('aria-expanded',!rBody.hidden)};
+for(let i=0;i<3;i++)rRows.insertAdjacentHTML('beforeend','<div class="rr"><span></span><span></span><i><u></u></i></div>');
+const rowEls=[...rRows.children];let rT=0,lastTh='';
+function readout(now,items,focus){if(now-rT<90)return;rT=now;
+  items.slice(0,3).forEach((it,i)=>{const r=rowEls[i];r.classList.toggle('hi',it===focus);r.children[0].textContent=it.name;r.children[1].textContent=Math.round(it.w*100)+'%';r.querySelector('u').style.width=(it.w*100).toFixed(1)+'%'});
+  rowEls.forEach((r,i)=>r.style.visibility=i<items.length?'':'hidden');
+  if(focus.th!==lastTh){lastTh=focus.th;rTh.textContent=focus.th}}
+
+/* ---------- loop ---------- */
+let lt=0;
+function frame(now){
+  const dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
+  if(vw!==innerWidth||vh!==innerHeight){vw=innerWidth;vh=innerHeight;cfx=fit(fx,vw,vh)}
+  const c=cfx;c.clearRect(0,0,vw,vh);
+  const {items,focus}=attend(now,dt);let tx,ty;
+  if(focus.kind==='thing'){const r=focus.r,orb=now/700;tx=Math.min(r.right-16,Math.max(r.left+16,r.right-30+Math.cos(orb)*18));ty=Math.max(r.top+16,r.top+22+Math.sin(orb)*14)}else[tx,ty]=focus.pt;
+  steer(tx,ty,dt,420);C.x=Math.max(-40,Math.min(vw+40,C.x));C.y=Math.max(-40,Math.min(vh+40,C.y));
+  drawWires(c,items,focus,dt);readout(now,items,focus);
+  body();drawCreature(c,tx,ty);
+  requestAnimationFrame(frame)}
+
+// past the hero, the box shrinks to its thought so it covers less of the page
+const rbox=document.querySelector('.rbox');rTh.classList.add('keep');
+new IntersectionObserver(([e])=>rbox.classList.toggle('compact',!e.isIntersecting),{threshold:.2}).observe(document.querySelector('.hero'));
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
