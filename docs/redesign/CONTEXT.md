@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** Round 9: a normal bento homepage plus a Projects page mockup, waiting on Ben. The only real-site change so far: Mario Kart Wii AI was added to `app/projects/page.tsx` (project + demo video) and its image to `public/images/mariokart.png`. Ben wants to approve mockups before the redesign gets built into the Next.js app.
+**Status:** Round 9: Home and Projects approved; Experience and About mockups waiting on Ben. The only real-site change so far: Mario Kart Wii AI was added to `app/projects/page.tsx` (project + demo video) and its image to `public/images/mariokart.png`. Ben wants to approve mockups before the redesign gets built into the Next.js app.
 
 ## How Ben wants to work
 
@@ -94,9 +94,12 @@ Files: [`prototypes/round9.html`](prototypes/round9.html) (Home) and [`prototype
 - Shared shell: sticky nav (Home, Projects, Experience, Writing, About, Resume), a 1480px container with 24px gutters, a 12-column grid. Every tile has a labelled header with a "View all →" style link, so things are easy to find.
 - **Home:** row 1 has the intro (badge, name, buttons, socials), the photo, and a column with Spotify and "Right now: Magnet". Row 2 is project demos (4 video cards, Mario Kart first). Row 3 has Experience (4 roles), GitHub (6-month graph plus a top-languages bar; sample data) and the attention box docked as a tile.
 - **Projects:** a header with filter chips (All / AI / Web apps / Games) and the attention box beside it. Then three big featured cards (Mario Kart, Reservely, Relay311) with tags and Watch demo / Code / Live site buttons, then "Everything else" as a 4-column grid of the other 11. Wii Sports is left out. Stacks to one column on phones.
-- Next: Experience and About mockups in the same shell, once Ben is happy with these two.
+- Ben's verdict on Home + Projects: "ok ya i like this."
+- **Experience** ([`prototypes/round9-experience.html`](prototypes/round9-experience.html)): header with jump links and the attention box. Then the three 2026 tech roles (Magnet, RBC, stealth startup) as wide cards, each with a photo, dates, 2–3 bullets and a work-term report button. "Other work" is a 3-column grid of compact cards (Code Ninjas, Riot Games, SharpStakes, Camp Green Acres, OMHA referee, MDBA umpire). Leadership and Awards & hackathons sit side by side as lists. Facts come from `app/experience/page.tsx`; bullets are trimmed.
+- **About** ([`prototypes/round9-about.html`](prototypes/round9-about.html)): intro, suit portrait (`aboutMe1.jpg`) and the attention box. Then three stat tiles (4.0 GPA, Dean's List, 4 years honour roll), "Why computer science" / "Why Guelph", interests and stack, and an "Off the keyboard" photo grid of the 8 sports. The personal/academic goals sections and the 5-photo strip from the live page were left out to keep it tight.
+- All four pages link to each other through the nav. On phones the nav shows only the name and Resume; the real build needs a menu button.
 
-**Waiting on Ben:** feedback on round 9 Home and Projects. Also, should Wii Sports come off the live `/projects` page? (Not touched yet.)
+**Waiting on Ben:** feedback on Experience and About; then build all four into the Next.js app. Also, should Wii Sports come off the live `/projects` page? (Not touched yet.)
 
 (Round 7's plan, kept for reference.) **Next step if Ben approves:** build it into the Next.js app (a client `<Creature>` component with a fixed canvas, plus the attention box), restyle the homepage, then bring Projects, Experience and About into the same style.
 

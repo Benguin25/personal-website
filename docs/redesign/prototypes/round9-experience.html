@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Ben Probert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c14;--ink:#eceaf5;--mut:#9a98ad;--dim:#6b6a80;--acc:#8a93ff;--line:#23253a;--card:#12141f;--card2:#191b2e;--go:#4ade80;--sp:#1ed760;--gap:16px;--pad:22px;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15}
+.wrap{max-width:1480px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:14;background:rgba(11,12,20,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.nav b{font-weight:600;font-size:17px;margin-right:auto}
+.nav nav{display:flex;gap:26px}
+.nav nav a{text-decoration:none;color:var(--mut);font-size:15px}
+.nav nav a:hover,.nav nav a.on{color:var(--ink)}
+.nav .res{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 16px;border-radius:10px}
+@media(max-width:760px){.nav nav{display:none}}
+
+/* grid */
+main.wrap{padding-top:24px;padding-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.tile{grid-column:span var(--s,12);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);display:flex;flex-direction:column;min-height:0}
+.th{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.th h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.th a{color:var(--acc);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.th a:hover{text-decoration:underline}
+@media(max-width:1100px){.s-intro{--s:12!important}.s-photo{--s:5!important}.s-side{--s:7!important}.s-exp,.s-gh{--s:6!important}.s-att{--s:12!important}}
+@media(max-width:700px){.tile{--s:12!important}}
+
+/* hero row */
+.s-intro{justify-content:center;padding:36px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14px;color:var(--mut);text-decoration:none;width:max-content;max-width:100%}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 4px rgba(74,222,128,.15);flex:none}
+h1{font:600 clamp(42px,4.8vw,68px)/1 'IBM Plex Sans',sans-serif;letter-spacing:-2px;margin:18px 0 12px}
+.intro{margin:0;color:var(--mut);font-size:18px;max-width:560px}.intro b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.cta.pri{background:var(--acc);color:#0b0c14;border-color:var(--acc)}.cta.pri:hover{background:#a3aaff}.cta.alt:hover{background:var(--card2)}
+.soc{display:flex;gap:2px}
+.soc a{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--mut)}
+.soc a:hover{background:var(--card2);color:var(--ink)}
+.s-photo{padding:0;overflow:hidden;position:relative;min-height:340px}
+.s-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.s-side{padding:0;background:none;border:0;display:grid;grid-template-rows:auto 1fr;gap:var(--gap)}
+.s-side>.tile{grid-column:auto}
+.tile.spot{flex-direction:row;align-items:center;gap:14px;text-decoration:none}
+.spot .art{width:64px;height:64px;border-radius:10px;flex:none;background:linear-gradient(135deg,#3b3f8f,#8a93ff 55%,#f0a6ca)}
+.spot small{display:flex;align-items:center;gap:7px;color:var(--sp);font:600 11px 'IBM Plex Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.spot b{display:block;font-weight:600;margin-top:3px;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot .ar{display:block;color:var(--mut);font-size:14px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
+.eq i{width:2.5px;background:var(--sp);border-radius:1px;animation:eq .9s infinite ease-in-out alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:10px}}
+.now b{display:block;font-size:20px;line-height:1.25}
+.now span{display:block;color:var(--mut);margin-top:4px}
+.now .logo{width:40px;height:40px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:600 15px 'IBM Plex Mono',monospace;color:var(--acc);margin-bottom:14px}
+
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+@media(max-width:1000px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.demos{grid-template-columns:1fr}}
+.demo{text-decoration:none;display:block}
+.demo .im{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card2)}
+.demo .im img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78);transition:filter .2s,transform .4s}
+.demo:hover .im img{filter:brightness(.95);transform:scale(1.03)}
+.demo .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#e62117;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.demo .dur{position:absolute;right:8px;bottom:8px;font:12px 'IBM Plex Mono',monospace;background:rgba(0,0,0,.7);padding:1px 6px;border-radius:4px;color:#fff}
+.demo b{display:block;margin-top:10px;font-weight:600}
+.demo span.d{display:block;color:var(--mut);font-size:14px}
+
+/* experience */
+.xp{list-style:none;margin:0;padding:0}
+.xp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.xp li:first-child{border-top:0;padding-top:0}
+.xp b{font-weight:600}.xp span{color:var(--mut);font-size:14.5px}.xp em{font-style:normal;color:var(--dim);font:13px 'IBM Plex Mono',monospace;text-align:right}
+.xp a{color:var(--acc);font-size:13.5px;text-decoration:none;font-weight:500}
+
+/* github */
+.ghtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.ghtop p{margin:0;color:var(--mut)}.ghtop p b{color:var(--ink);font-size:22px;margin-right:4px}
+.ghg{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px;width:100%}
+.langs{margin-top:auto;padding-top:22px}
+.lbar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
+.lkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.lkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.lkey b{color:var(--dim);font:12px 'IBM Plex Mono',monospace;margin-left:5px;font-weight:400}
+.ghg i{border-radius:2px;display:block;aspect-ratio:1}
+.sample{font:11.5px 'IBM Plex Mono',monospace;color:var(--dim)}
+
+/* attention tile */
+.s-att{padding:0;overflow:hidden}
+/* ===== attention box ===== */
+.rbox{position:fixed;left:max(4vw,16px);bottom:20px;z-index:16;width:264px;background:rgba(14,15,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;font:12.5px/1.4 'IBM Plex Mono',monospace;color:var(--mut);overflow:hidden}
+.rbox.right{left:auto;right:max(4vw,16px)}
+.rbox.docked{position:static;width:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card);height:100%;border-radius:inherit}
+.t-att .rbox.docked{border-radius:18px}
+.rh{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-bottom:1px solid var(--line)}
+.rh .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(138,147,255,.18);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.rh .t{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.rh button{margin-left:auto;width:24px;height:24px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:6px;font-size:15px;line-height:1;flex:none}
+.rh button:hover{background:var(--card2);color:var(--ink)}
+.rbox.docked .rh button{display:none}
+.rb{padding:8px 12px 12px}.rb[hidden]{display:none}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:3px 8px;padding:4px 0}
+.rr span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.rr i{grid-column:1/-1;height:2px;background:var(--line);border-radius:1px;display:block}
+.rr i u{display:block;height:100%;background:var(--mut);border-radius:1px;transition:width .18s ease-out}
+.rr.hi{color:var(--ink)}.rr.hi i u{background:var(--acc)}
+.thought{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font:italic 14.5px/1.4 'IBM Plex Serif',serif;color:var(--ink);min-height:41px}
+
+.rbox.docked{border:0;border-radius:0;background:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:60px;color:var(--dim);font-size:14px}
+footer nav{display:flex;gap:22px}footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.eq i,.rh .dot{animation:none}.eq i{height:7px}}
+/* sub pages */
+.ph{justify-content:center;padding:36px}
+.ph h1{margin:0 0 10px}.ph p{margin:0;color:var(--mut);font-size:18px;max-width:640px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.jump a{font:500 14px 'IBM Plex Sans',sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mut);text-decoration:none}
+.jump a:hover{color:var(--ink)}
+.sech{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 0;grid-column:span 12;scroll-margin-top:84px}
+.sech h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.sech span{color:var(--dim);font:13px 'IBM Plex Mono',monospace}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:12.5px 'IBM Plex Mono',monospace;color:var(--mut);background:var(--card2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+.btn2{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;text-decoration:none;color:#0b0c14;background:var(--acc);padding:8px 14px;border-radius:9px;width:max-content}
+.btn2:hover{background:#a3aaff}
+/* experience */
+.role{padding:0;overflow:hidden;display:grid;grid-template-columns:5fr 7fr}
+.role .rim{position:relative;min-height:300px;background:#0e0f19;border-right:1px solid var(--line)}
+.role .rim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.role .rbd{padding:28px 30px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font:13px 'IBM Plex Mono',monospace;color:var(--dim)}
+.role h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-.3px}
+.role .co{color:var(--acc);font-weight:500;font-size:16px;margin-top:-4px}
+.role ul{margin:4px 0 6px;padding-left:18px;color:var(--mut);font-size:15.5px;display:grid;gap:6px}
+.role ul li::marker{color:var(--dim)}
+.role .btn2{margin-top:auto}
+@media(max-width:860px){.role{grid-template-columns:1fr}.role .rim{min-height:220px;border-right:0;border-bottom:1px solid var(--line)}}
+.ogrid{grid-column:span 12;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+@media(max-width:1000px){.ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ogrid{grid-template-columns:1fr}}
+.oj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex}
+.oj .oim{width:38%;flex:none;background:#0e0f19;border-right:1px solid var(--line)}
+.oj .oim img{width:100%;height:100%;object-fit:cover;display:block}
+.oj .oim img.ct{object-fit:contain;padding:10px;background:#fff}
+.oj .obd{padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.oj b{font-size:16.5px;font-weight:600}.oj .co{color:var(--mut);font-size:14.5px}.oj em{font:normal 12.5px 'IBM Plex Mono',monospace;color:var(--dim)}
+.oj p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.ll{list-style:none;margin:0;padding:0}
+.ll li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.ll li:first-child{border-top:0;padding-top:0}
+.ll b{font-weight:600}.ll span{color:var(--mut);font-size:14.5px;grid-column:1/-1}.ll em{font:normal 13px 'IBM Plex Mono',monospace;color:var(--dim);text-align:right}
+/* about */
+.ab h1{margin:0 0 14px}.ab p{margin:0 0 12px;color:var(--mut);font-size:17.5px;max-width:640px}.ab p b{color:var(--ink);font-weight:500}
+.portrait{padding:0;overflow:hidden;position:relative;min-height:380px;margin:0}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.stat b{display:block;font-size:44px;font-weight:600;letter-spacing:-1px;line-height:1.05}
+.stat span{color:var(--mut);font-size:15px}
+.prose p{margin:0;color:var(--mut);font-size:15.5px}
+.prose h3{margin:0 0 10px;font-size:19px;font-weight:600}
+.ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.ints{grid-template-columns:1fr}}
+.ints div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ints b{display:block;font-weight:600;margin-bottom:3px}.ints span{color:var(--mut);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#0e0f19}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(8,9,15,.9));font-size:13.5px;color:var(--mut)}
+.gal figcaption b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+@media(max-width:1100px){.s-ab{--s:12!important}.s-por{--s:6!important}.s-at2{--s:6!important}}
+@media(max-width:700px){.tile{--s:12!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="nav"><div class="wrap"><a href="round9.html" style="color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;margin-right:auto">Ben Probert</a>
+  <nav aria-label="Pages"><a href="round9.html">Home</a><a href="round9-projects.html" data-name="Projects link" data-th="All fourteen projects live here.">Projects</a><a class="on" href="round9-experience.html" data-name="Experience link" data-th="Magnet, RBC, a stealth startup. Busy year.">Experience</a><a href="#" data-name="Writing link" data-th="Co-op reports. Honest ones.">Writing</a><a href="round9-about.html" data-name="About link" data-th="Ref, ump, hockey player. Also codes.">About</a></nav>
+  <a class="res" href="#" data-name="Resume button" data-th="The resume. Bold move. I respect it.">Resume</a></div></header>
+
+<main class="wrap" id="page">
+<div class="grid">
+  <section class="tile ph" style="--s:9">
+    <h1>Experience</h1>
+    <p>Three tech roles in 2026, plus the jobs, clubs and hackathons that got me there.</p>
+    <div class="jump"><a href="#tech" data-name="Tech roles jump" data-th="The software jobs.">Tech roles</a><a href="#other" data-name="Other work jump" data-th="Teaching, reffing, selling.">Other work</a><a href="#lead" data-name="Leadership jump" data-th="Clubs and exec roles.">Leadership &amp; awards</a><a class="btn2" style="padding:7px 14px;border-radius:999px" href="#" data-name="Resume (PDF)" data-th="All of this, on one page.">Resume (PDF)</a></div>
+  </section>
+  <section class="tile s-att" style="--s:3" id="att-slot"></section>
+  <div class="sech" id="tech"><h2>Tech roles</h2><span>2026</span></div>
+  <article class="tile role" style="--s:12" data-name="Magnet Forensics" data-th="Turns out a timestamp can mean three different things."><div class="rim"><img src="../../../public/magnet-2026/mission.webp" alt="" loading="lazy"></div><div class="rbd"><div class="meta"><span>Sept – Dec 2026</span><span>Waterloo, ON · hybrid</span></div><h3>Software Developer Co-op</h3><div class="co">Magnet Forensics</div><ul><li>Building digital forensics artifacts on the Artifacts team: Chromium browsers, Firefox storage and Windows timestamps.</li><li>Researching file formats, writing parsers, and validating results through tests and code review.</li><li>Shipping into Magnet AXIOM.</li></ul><a class="btn2" href="#">Read the work-term report (draft) →</a></div></article><article class="tile role" style="--s:12" data-name="RBC" data-th="Making AI answers you can actually trust."><div class="rim"><img src="../../../public/rbc-2026/team.jpg" alt="" loading="lazy"></div><div class="rbd"><div class="meta"><span>June – Aug 2026</span><span>Toronto, ON</span></div><h3>GenAI Engineer Intern</h3><div class="co">RBC</div><ul><li>Built the evaluation framework for an internal audit AI agent (faithfulness, groundedness, hallucination rate, retrieval, reproducibility) to support approval for bank-wide release.</li><li>Built a risk-reporting agent for a senior executive that pulls web and ORX data to surface emerging AI, fraud and vendor risks.</li><li>Automated first-pass risk triage for the AI governance intake form.</li></ul><a class="btn2" href="#">Read the work-term report →</a></div></article><article class="tile role" style="--s:12" data-name="Stealth startup (a16z-backed, spatial intelligence)" data-th="3D-scanning the world, one river at a time."><div class="rim"><img src="../../../public/stealth-2026/river.webp" alt="" loading="lazy"></div><div class="rbd"><div class="meta"><span>May – June 2026</span><span>Toronto, ON</span></div><h3>Spatial Data Associate</h3><div class="co">Stealth startup (a16z-backed, spatial intelligence)</div><ul><li>Captured high-fidelity 3D scans of objects and places with iPhone LiDAR and photogrammetry.</li><li>Built spatial datasets for training Large World Models, for mapping, autonomous-vehicle and world-model customers.</li></ul></div></article>
+  <div class="sech" id="other"><h2>Other work</h2><span>2019 – now</span></div>
+  <div class="ogrid"><article class="oj" data-name="Code Ninjas" data-th="300+ hours teaching 200+ kids aged 7–14. Led the junior instructors."><div class="oim"><img class="" src="../../../public/images/codeninjas.png" alt="" loading="lazy"></div><div class="obd"><em>Summer 2025</em><b>Lead Coding Instructor</b><span class="co">Code Ninjas</span><p>300+ hours teaching 200+ kids aged 7–14. Led the junior instructors.</p></div></article><article class="oj" data-name="Riot Games" data-th="Worked VCT Masters Toronto 2025, running fan experiences."><div class="oim"><img class="" src="../../../public/images/valorant.jpg" alt="" loading="lazy"></div><div class="obd"><em>Summer 2025</em><b>Brand Ambassador</b><span class="co">Riot Games</span><p>Worked VCT Masters Toronto 2025, running fan experiences.</p></div></article><article class="oj" data-name="SharpStakes" data-th="Sales for an AI sports-betting analytics platform."><div class="oim"><img class="" src="../../../public/images/sharpstakes.png" alt="" loading="lazy"></div><div class="obd"><em>Apr 2025 – now</em><b>Sales Intern</b><span class="co">SharpStakes</span><p>Sales for an AI sports-betting analytics platform.</p></div></article><article class="oj" data-name="Camp Green Acres" data-th="Ran sports and activities for campers of every skill level."><div class="oim"><img class="ct" src="../../../public/images/camp-green-acres.png" alt="" loading="lazy"></div><div class="obd"><em>Summer 2024</em><b>Camp Counsellor</b><span class="co">Camp Green Acres</span><p>Ran sports and activities for campers of every skill level.</p></div></article><article class="oj" data-name="Ontario Minor Hockey Association" data-th="Quick calls under pressure, with coaches yelling."><div class="oim"><img class="" src="../../../public/images/referee.JPG" alt="" loading="lazy"></div><div class="obd"><em>2019 – now</em><b>Referee</b><span class="co">Ontario Minor Hockey Association</span><p>Quick calls under pressure, with coaches yelling.</p></div></article><article class="oj" data-name="Markham District Baseball Association" data-th="Balls, strikes and keeping the game fair."><div class="oim"><img class="" src="../../../public/images/umping.jpg" alt="" loading="lazy"></div><div class="obd"><em>2019 – now</em><b>Umpire</b><span class="co">Markham District Baseball Association</span><p>Balls, strikes and keeping the game fair.</p></div></article></div>
+  <div class="sech" id="lead"><h2>Leadership &amp; awards</h2><span></span></div>
+  <section class="tile" style="--s:6"><div class="th"><h2>Leadership</h2></div><ul class="ll"><li data-name="VP Internal Affairs, SOCIS" data-th="Runs exec meetings and internal operations for the CS student society."><b>VP Internal Affairs, SOCIS</b><em>2025 – now</em><span>University of Guelph · Runs exec meetings and internal operations for the CS student society.</span></li><li data-name="SAS Notetaker" data-th="Shared course notes with students who needed them."><b>SAS Notetaker</b><em>2024 – 25</em><span>University of Guelph · Shared course notes with students who needed them.</span></li><li data-name="Tutoring Club Co-Founder" data-th="Weekly peer tutoring."><b>Tutoring Club Co-Founder</b><em>2023 – 24</em><span>Markham District High School · Weekly peer tutoring.</span></li><li data-name="Athletic Association Secretary" data-th="Records, events and fundraisers."><b>Athletic Association Secretary</b><em>2021 – 24</em><span>Markham District High School · Records, events and fundraisers.</span></li></ul></section>
+  <section class="tile" style="--s:6"><div class="th"><h2>Awards &amp; hackathons</h2></div><ul class="ll"><li data-name="Future Legends Hackathon" data-th="Built Relay311, voice-first 311 reporting."><b>Future Legends Hackathon</b><em>2026</em><span>Built Relay311, voice-first 311 reporting.</span></li><li data-name="HackRx 2025" data-th="Built NephroRx, kidney-safe medication dosing."><b>HackRx 2025</b><em>2025</em><span>Built NephroRx, kidney-safe medication dosing.</span></li><li data-name="Gryph Hacks 2025" data-th="Built Am I Cooked?: 200+ users in two weeks."><b>Gryph Hacks 2025</b><em>2025</em><span>Built Am I Cooked?: 200+ users in two weeks.</span></li><li data-name="Ontario Government Grant, $3,000" data-th="Non-dilutive funding for the Reservely MVP."><b>Ontario Government Grant, $3,000</b><em>2025</em><span>Non-dilutive funding for the Reservely MVP.</span></li><li data-name="Dean's Honours List" data-th="Every term. 4.0 GPA, 92.5% average."><b>Dean's Honours List</b><em>Fall 2024 – now</em><span>Every term. 4.0 GPA, 92.5% average.</span></li><li data-name="Canada Hackify Hackathon" data-th="3rd place overall."><b>Canada Hackify Hackathon</b><em>2024</em><span>3rd place overall.</span></li></ul></section>
+</div>
+</main>
+<aside class="rbox" id="rbox" aria-label="What the creature is paying attention to, live">
+  <div class="rh"><span class="dot" aria-hidden="true"></span><span class="t">what the worm is looking at</span><button id="r-min" aria-label="Minimize" aria-expanded="true">–</button></div>
+  <div class="rb" id="r-body"><div id="r-rows"></div><p class="thought" id="r-th">Just following you around.</p></div>
+</aside>
+
+<footer><div class="wrap"><span>Ben Probert · Guelph, Ontario</span><nav><a href="round9-projects.html">Projects</a><a href="round9-experience.html">Experience</a><a href="#">Writing</a><a href="round9-about.html">About</a><a href="#">Resume</a></nav><span><a href="round8.html">older rounds</a></span></div></footer>
+
+<script>
+{
+const SOC=`<a href="https://github.com/Benguin25" target="_blank" rel="noopener" aria-label="GitHub" data-name="GitHub icon" data-th="Commits most days."><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.6 0-12 5.4-12 12 0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.8 18 5.1 18 5.1c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12c0-6.6-5.4-12-12-12z"/></svg></a><a href="https://www.linkedin.com/in/benjamin-probert/" target="_blank" rel="noopener" aria-label="LinkedIn" data-name="LinkedIn icon" data-th="The professional version of him."><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a><a href="mailto:bprobert@uoguelph.ca" aria-label="Email" data-name="Email icon" data-th="Say hi. He answers."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 4.3a2 2 0 0 0 2.2 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg></a>`;
+document.querySelectorAll('[data-soc]').forEach(e=>e.innerHTML=SOC);
+
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+let cc={},ct=0;const col=v=>{const n=performance.now();if(n-ct>1000){cc={};ct=n}if(!cc[v]){probe.style.color=`var(${v})`;cc[v]=getComputedStyle(probe).color}return cc[v]};
+function fit(cv,w,h){const d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+
+/* ---------- pointer ---------- */
+const M={x:innerWidth*.6,y:innerHeight*.45,t:-1e9,over:null};
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now()},{passive:true});
+addEventListener('pointerover',e=>{M.over=e.target.closest&&e.target.closest('[data-th]')});
+let wt=0;
+function cursorPt(now,dt){if(now-M.t<2500)return[M.x,M.y];wt+=dt;return[innerWidth*(.55+.3*Math.sin(wt*.45)),innerHeight*(.5+.25*Math.sin(wt*.7+1))]}
+
+/* ---------- attention ---------- */
+let cur=null,L='A';
+function attend(now,dt){
+  const [cx,cy]=cursorPt(now,dt);
+  const items=[{id:'cursor',name:'You',kind:'cursor',s:1,pt:[cx,cy],th:'Just following you around.'}];
+  for(const el of document.querySelectorAll('#'+L+' [data-th]')){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)continue;
+    const nx=Math.min(Math.max(cx,r.left),r.right),ny=Math.min(Math.max(cy,r.top),r.bottom),d=Math.hypot(cx-nx,cy-ny),hov=M.over===el||el.contains(M.over);
+    // hovering a small thing inside a big one (a demo pill inside the demo tile) should win
+    items.push({id:el.dataset.name,name:el.dataset.name,kind:'thing',el,r,s:hov?6+3/Math.max(1,r.width*r.height/40000):2.2*Math.exp(-d/160),th:el.dataset.th})}
+  const sum=items.reduce((a,b)=>a+b.s,0);items.forEach(i=>i.w=i.s/sum);items.sort((a,b)=>b.w-a.w);
+  const best=items[0],held=cur&&items.find(i=>i.id===cur);
+  if(!held||best.w>held.w+.12||held.w<.15)cur=best.id;
+  return{items,focus:items.find(i=>i.id===cur)||best,cx,cy}}
+
+/* ---------- the creature ---------- */
+const fx=document.getElementById('fx');let cfx=null,vw=0,vh=0;
+const C={x:innerWidth*.7,y:innerHeight*.6,vx:0,vy:0,h:Math.PI,v:0,seg:[],lookX:0,lookY:0};
+for(let i=0;i<11;i++)C.seg.push([C.x+i*9,C.y]);
+function steer(tx,ty,dt,maxS){const dx=tx-C.x,dy=ty-C.y,d=Math.hypot(dx,dy)||1,sp=maxS*Math.min(1,d/170);let ax=dx/d*sp-C.vx,ay=dy/d*sp-C.vy;const f=Math.hypot(ax,ay),lim=1800*dt;if(f>lim){ax*=lim/f;ay*=lim/f}C.vx+=ax;C.vy+=ay;C.x+=C.vx*dt;C.y+=C.vy*dt;C.v=Math.hypot(C.vx,C.vy);if(C.v>8)C.h=Math.atan2(C.vy,C.vx)}
+function body(){C.seg[0]=[C.x,C.y];for(let i=1;i<C.seg.length;i++){const p=C.seg[i-1],s=C.seg[i],dx=p[0]-s[0],dy=p[1]-s[1],d=Math.hypot(dx,dy)||1,L2=i===1?12:8;if(d>L2){s[0]+=dx*(d-L2)/d;s[1]+=dy*(d-L2)/d}}}
+function drawCreature(c,tx,ty){
+  const acc=col('--acc'),n=C.seg.length;
+  for(let i=n-1;i>=1;i--){const [x,y]=C.seg[i];c.globalAlpha=.25+.6*(1-i/n);c.fillStyle=acc;c.beginPath();c.arc(x,y,3+9*(1-i/n),0,7);c.fill()}c.globalAlpha=1;
+  c.fillStyle=acc;c.beginPath();c.arc(C.x,C.y,13,0,7);c.fill();
+  const a=Math.atan2(ty-C.y,tx-C.x);C.lookX+=(Math.cos(a)-C.lookX)*.2;C.lookY+=(Math.sin(a)-C.lookY)*.2;
+  const px=-Math.sin(C.h),py=Math.cos(C.h);
+  for(const s of [-1,1]){const ex=C.x+Math.cos(C.h)*4+px*s*5,ey=C.y+Math.sin(C.h)*4+py*s*5;c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,3.8,0,7);c.fill();c.fillStyle='#0b0c14';c.beginPath();c.arc(ex+C.lookX*1.6,ey+C.lookY*1.6,1.9,0,7);c.fill()}}
+function brackets(c,r,pad,len){const L1=r.left-pad,T=r.top-pad,R=r.right+pad,B=r.bottom+pad;c.beginPath();
+  c.moveTo(L1,T+len);c.lineTo(L1,T);c.lineTo(L1+len,T);c.moveTo(R-len,T);c.lineTo(R,T);c.lineTo(R,T+len);
+  c.moveTo(R,B-len);c.lineTo(R,B);c.lineTo(R-len,B);c.moveTo(L1+len,B);c.lineTo(L1,B);c.lineTo(L1,B-len);c.stroke()}
+function anchor(it){if(it.kind!=='thing')return it.pt;const r=it.r;return[Math.min(Math.max(C.x,r.left),r.right),Math.min(Math.max(C.y,r.top),r.bottom)]}
+
+/* ---------- wires ---------- */
+const BR={};
+function drawWires(c,items,focus,dt){
+  const acc=col('--acc'),ink=col('--ink');c.lineCap='round';
+  for(const it of items){if(it.w<.03)continue;const [ax,ay]=anchor(it);c.strokeStyle=acc;c.globalAlpha=.12+.7*it.w;c.lineWidth=.75+3.5*it.w;c.beginPath();c.moveTo(C.x,C.y);c.lineTo(ax,ay);c.stroke();
+    c.globalAlpha=.4+.6*it.w;c.fillStyle=acc;c.beginPath();c.arc(ax,ay,2+2*it.w,0,7);c.fill();c.globalAlpha=1}
+  const seen=new Set();
+  for(const it of items){if(it.kind!=='thing')continue;seen.add(it.id);const goal=it===focus?1:it.w>.2?.3:0;BR[it.id]=(BR[it.id]||0)+(goal-(BR[it.id]||0))*Math.min(1,dt*10);
+    const a=BR[it.id];if(a<.02)continue;c.globalAlpha=a;c.strokeStyle=it===focus?ink:acc;c.lineWidth=1.5;brackets(c,it.r,6+4*a,10+6*a);c.globalAlpha=1}
+  for(const k in BR)if(!seen.has(k))delete BR[k]}
+
+/* ---------- readout box ---------- */
+const rbox=document.getElementById('rbox'),rRows=document.getElementById('r-rows'),rTh=document.getElementById('r-th'),rBody=document.getElementById('r-body'),rMin=document.getElementById('r-min');
+rMin.onclick=()=>{rBody.hidden=!rBody.hidden;rMin.textContent=rBody.hidden?'+':'–';rMin.setAttribute('aria-expanded',!rBody.hidden)};
+for(let i=0;i<3;i++)rRows.insertAdjacentHTML('beforeend','<div class="rr"><span></span><span></span><i><u></u></i></div>');
+const rowEls=[...rRows.children];let rT=0,lastTh='';
+function readout(now,items,focus){if(now-rT<90)return;rT=now;
+  items.slice(0,3).forEach((it,i)=>{const r=rowEls[i];r.classList.toggle('hi',it===focus);r.children[0].textContent=it.name;r.children[1].textContent=Math.round(it.w*100)+'%';r.querySelector('u').style.width=(it.w*100).toFixed(1)+'%'});
+  rowEls.forEach((r,i)=>r.style.visibility=i<items.length?'':'hidden');
+  if(focus.th!==lastTh){lastTh=focus.th;rTh.textContent=focus.th}}
+
+/* ---------- loop ---------- */
+let lt=0;
+function frame(now){
+  const dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
+  if(vw!==innerWidth||vh!==innerHeight){vw=innerWidth;vh=innerHeight;cfx=fit(fx,vw,vh)}
+  const c=cfx;c.clearRect(0,0,vw,vh);
+  const {items,focus,cx,cy}=attend(now,dt);
+  // it stays with your cursor; when it's inspecting something it keeps to that thing's edge nearest you, with a small wobble
+  let tx=cx,ty=cy;
+  if(focus.kind==='thing'){const r=focus.r,orb=now/600,m=14;tx=Math.min(r.right-m,Math.max(r.left+m,cx))+Math.cos(orb)*10;ty=Math.min(r.bottom-m,Math.max(r.top+m,cy))+Math.sin(orb)*8}
+  steer(tx,ty,dt,440);C.x=Math.max(-40,Math.min(vw+40,C.x));C.y=Math.max(-40,Math.min(vh+40,C.y));
+  drawWires(c,items,focus,dt);readout(now,items,focus);
+  body();drawCreature(c,tx,ty);
+  requestAnimationFrame(frame)}
+
+
+L='page';
+document.getElementById('att-slot').appendChild(rbox);rbox.classList.add('docked');
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
