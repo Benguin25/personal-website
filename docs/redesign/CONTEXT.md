@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** Round 7, full-homepage mock-up; build next if approved. **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
+**Status:** Round 8, choosing a homepage layout. **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
 
 ## How Ben wants to work
 
@@ -66,7 +66,7 @@ File: [`prototypes/round6.html`](prototypes/round6.html), dark only, no tabs.
 
 **Ben's verdict (Dec 20):** loves the worm, the attention and the box. Next: make the rest of the site match while keeping what the current homepage has (Spotify, GitHub contributions, easy video-demo links).
 
-### Round 7 (current): the full homepage, dark, with the worm
+### Round 7: the full homepage, dark, with the worm
 File: [`prototypes/round7.html`](prototypes/round7.html). Same creature and box as Round 6, laid over everything on today's `app/page.tsx`:
 - Sticky nav (Projects, Experience, About, Resume).
 - Hero: open-to-work badge, name, one-line intro, "now: Magnet Forensics" line, Spotify now-playing card (sample data; the real build uses `components/SpotifyStatus` and `/api/spotify`), View projects / Resume buttons, GitHub / LinkedIn / email icons, photo on the right.
@@ -77,7 +77,19 @@ File: [`prototypes/round7.html`](prototypes/round7.html). Same creature and box 
 - "Say hi" footer.
 - Every card, link and widget has a one-liner, so the worm reacts to all of it. Once you scroll past the hero, the box shrinks to just its thought.
 
-**Next step if Ben approves:** build it into the Next.js app (a client `<Creature>` component with a fixed canvas, plus the attention box), restyle the homepage, then bring Projects, Experience and About into the same style.
+**Ben's verdict (Dec 20):** keep the worm features, but he doesn't like everything piled onto one long homepage, and wanted more than one option. Also: drop Wii Sports CV Bot (never finished), and the worm "locked" onto big boxes (like the photo) instead of following the mouse.
+
+### Round 8 (current): three short homepage layouts
+File: [`prototypes/round8.html`](prototypes/round8.html), with tabs A/B/C. Each homepage is short and links out to separate pages (Projects, Experience, Writing, About).
+- **Worm fix:** while it inspects something, it now stays at your cursor (kept inside that box, with a small wobble) instead of parking in the box's corner. Hovering a small thing inside a big one (a demo pill inside the demo tile) picks the small thing.
+- **A · Index:** name and intro, with the attention box docked beside them. Below is a big typographic index of the pages (Projects, Demos, Experience, Writing, About), then a strip with Spotify, a 6-month GitHub graph and socials.
+- **B · Bento:** one-screen grid of tiles: intro with buttons, photo, Spotify, "now at Magnet" tile, a big Mario Kart demo tile with the other demos as pills, GitHub graph, the attention box as a tile, and page links.
+- **C · Sidebar:** a sticky left column (intro, page nav, Spotify, socials, attention box). The right column scrolls through big video-demo cards and the GitHub graph.
+- Wii Sports CV Bot is removed. It's still on the live `/projects` page; ask Ben before touching the real site.
+
+**Waiting on Ben:** A, B or C (or a mix).
+
+(Round 7's plan, kept for reference.) **Next step if Ben approves:** build it into the Next.js app (a client `<Creature>` component with a fixed canvas, plus the attention box), restyle the homepage, then bring Projects, Experience and About into the same style.
 
 ## Content facts used (verified from the repo)
 - CS at the University of Guelph, statistics minor. Open to internship and co-op roles.
