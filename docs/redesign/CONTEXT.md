@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** Round 8, choosing a homepage layout. **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
+**Status:** Round 9: a normal bento homepage plus a Projects page mockup, waiting on Ben. The only real-site change so far: Mario Kart Wii AI was added to `app/projects/page.tsx` (project + demo video) and its image to `public/images/mariokart.png`. Ben wants to approve mockups before the redesign gets built into the Next.js app.
 
 ## How Ben wants to work
 
@@ -79,7 +79,7 @@ File: [`prototypes/round7.html`](prototypes/round7.html). Same creature and box 
 
 **Ben's verdict (Dec 20):** keep the worm features, but he doesn't like everything piled onto one long homepage, and wanted more than one option. Also: drop Wii Sports CV Bot (never finished), and the worm "locked" onto big boxes (like the photo) instead of following the mouse.
 
-### Round 8 (current): three short homepage layouts
+### Round 8: three short homepage layouts. Verdict: all rejected
 File: [`prototypes/round8.html`](prototypes/round8.html), with tabs A/B/C. Each homepage is short and links out to separate pages (Projects, Experience, Writing, About).
 - **Worm fix:** while it inspects something, it now stays at your cursor (kept inside that box, with a small wobble) instead of parking in the box's corner. Hovering a small thing inside a big one (a demo pill inside the demo tile) picks the small thing.
 - **A · Index:** name and intro, with the attention box docked beside them. Below is a big typographic index of the pages (Projects, Demos, Experience, Writing, About), then a strip with Spotify, a 6-month GitHub graph and socials.
@@ -87,7 +87,16 @@ File: [`prototypes/round8.html`](prototypes/round8.html), with tabs A/B/C. Each 
 - **C · Sidebar:** a sticky left column (intro, page nav, Spotify, socials, attention box). The right column scrolls through big video-demo cards and the GitHub graph.
 - Wii Sports CV Bot is removed. It's still on the live `/projects` page; ask Ben before touching the real site.
 
-**Waiting on Ben:** A, B or C (or a mix).
+Ben's verdict: "all of these kind of suck. I still like the worm part… It just needs to be a normal, cool, well-structured website." Sidebar is "stupid". Index is out (he disliked the rows that expand like buttons). Bento was "not bad", but the spacing was off: too much empty space on both sides, it "looks a little funky" and "you can't find anything". Also: use separate pages, don't squish all projects onto one page, and the current Projects page layout isn't great.
+
+### Round 9 (current): a normal, structured site
+Files: [`prototypes/round9.html`](prototypes/round9.html) (Home) and [`prototypes/round9-projects.html`](prototypes/round9-projects.html) (Projects). The nav links between them.
+- Shared shell: sticky nav (Home, Projects, Experience, Writing, About, Resume), a 1480px container with 24px gutters, a 12-column grid. Every tile has a labelled header with a "View all →" style link, so things are easy to find.
+- **Home:** row 1 has the intro (badge, name, buttons, socials), the photo, and a column with Spotify and "Right now: Magnet". Row 2 is project demos (4 video cards, Mario Kart first). Row 3 has Experience (4 roles), GitHub (6-month graph plus a top-languages bar; sample data) and the attention box docked as a tile.
+- **Projects:** a header with filter chips (All / AI / Web apps / Games) and the attention box beside it. Then three big featured cards (Mario Kart, Reservely, Relay311) with tags and Watch demo / Code / Live site buttons, then "Everything else" as a 4-column grid of the other 11. Wii Sports is left out. Stacks to one column on phones.
+- Next: Experience and About mockups in the same shell, once Ben is happy with these two.
+
+**Waiting on Ben:** feedback on round 9 Home and Projects. Also, should Wii Sports come off the live `/projects` page? (Not touched yet.)
 
 (Round 7's plan, kept for reference.) **Next step if Ben approves:** build it into the Next.js app (a client `<Creature>` component with a fixed canvas, plus the attention box), restyle the homepage, then bring Projects, Experience and About into the same style.
 

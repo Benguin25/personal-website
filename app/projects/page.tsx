@@ -26,6 +26,16 @@ export default function Projects() {
 
   const projects = [
     {
+      title: 'Mario Kart Wii AI',
+      description: 'A reinforcement-learning agent that taught itself to race in Mario Kart Wii.',
+      longDescription: 'A reinforcement-learning agent trained from scratch over three days, running four copies of the game for 16,197 races. It sees only 140×75 greyscale frames of the screen. Its best finish against Hard CPUs was 2nd place, thanks to a Bullet Bill.',
+      image: '/images/mariokart.png',
+      github: 'https://github.com/Benguin25/mario-kart-wii-ai',
+      youtube: 'https://youtu.be/WBZlRaRTnds',
+      technologies: ['Reinforcement Learning', 'Computer Vision'],
+      color: 'from-red-500 to-yellow-500'
+    },
+    {
       title: 'Reservely',
       description: 'A lightweight, low-cost reservation system for small restaurants and cafes.',
       longDescription: 'Reservely is a lightweight, low-cost reservation system built for small restaurants and cafes. Backed by $3,000 in non-dilutive funding from the Ontario government to build the MVP, it features a plug-and-play booking link so restaurants can start accepting reservations with minimal setup.',
@@ -171,6 +181,11 @@ export default function Projects() {
 
   // TODO(Ben): add any other videos from youtube.com/@BenProbert25 here with their actual titles
   const videos = [
+    {
+      title: 'Mario Kart Wii AI Demo',
+      id: 'WBZlRaRTnds',
+      url: 'https://youtu.be/WBZlRaRTnds'
+    },
     {
       title: 'Relay311 Demo',
       id: 'Q77brk22QoM',
