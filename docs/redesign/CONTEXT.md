@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** still exploring. **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
+**Status:** still exploring (Round 5). **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
 
 ## How Ben wants to work
 
@@ -42,7 +42,19 @@ Files are in [`prototypes/index.html`](prototypes/index.html). Open it in a brow
 3. **Ben's brain:** the creature's head is Ben's face. The panel shows now playing, last commit, current co-op and "on my mind". It uses **sample values** for now, but the site already has `app/api/spotify` and `app/api/github` routes that could feed it live.
 4. **Curious:** it swims over to whatever you hover (project cards, nav links, reports), circles it and highlights it. The panel shows attention bars and a one-line "thought". The thoughts are draft copy Ben should rewrite in his own voice.
 
-**Waiting on Ben:** which of these four (or which mix) to take forward, and what feels off. Suggested combos: Curious behavior with Ben's face as the head, or the neural-net panel with the attention bars.
+**Ben's verdict (Dec 20):** Neural net: likes the idea, but the node-and-line diagram in a floating card "looks like AI slop". Predicts you: "pretty cool". Ben's brain: "ass", drop it. Curious: good, likes seeing what it's looking at. The brain box also sat in an awkward spot (floating bottom-right). He wants to agree on a concept and mock-up before anything is built into the site.
+
+### Round 5 (current): one behavior, three ways to show its brain
+File: [`prototypes/round5.html`](prototypes/round5.html), with tabs A/B/C in a pill at the bottom.
+
+**Behavior (same in all three):** every frame the creature scores everything it can see (your cursor, every visible project, link and report, and, when you move fast, where you're about to go). It turns the scores into shares that add up to 100%, an attention mechanism, and goes for the winner, with hysteresis so it doesn't flicker. Point at something and it inspects it (Curious). Move fast and "where you're going" wins, so it cuts you off along a dotted forecast (Predicts you). Otherwise it follows you. This merges 1 + 2 + 4: the "neural net" idea is kept as *attention*, shown honestly, without drawing a fake network.
+
+The three ways to show it, all without a floating card:
+- **A · Wires:** lines run from the creature to every candidate on the page, thicker for more attention. Corner brackets mark the winner, and a small mono label sits by the creature ("inspecting Reservely · 64%").
+- **B · Margin notes:** the creature leaves an editorial "fig. 6 — Reservely · 64%" note beside whatever it picks, with a leader line and the one-line thought in serif italics. Nothing shows while it's just following you.
+- **C · Readout:** a ranked attention table (mono, hairlines) sits in the hero's right column as part of the layout. It shows what it's doing and its thought. Once you scroll past the hero, a one-line ticker takes over bottom-left.
+
+**Waiting on Ben:** A, B or C (or a mix), and whether the merged behavior feels right.
 
 ## Content facts used (verified from the repo)
 - CS at the University of Guelph, statistics minor. Open to internship and co-op roles.
