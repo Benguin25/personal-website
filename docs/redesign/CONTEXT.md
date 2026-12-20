@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** Round 9: Home and Projects approved; Experience and About mockups waiting on Ben. The only real-site change so far: Mario Kart Wii AI was added to `app/projects/page.tsx` (project + demo video) and its image to `public/images/mariokart.png`. Ben wants to approve mockups before the redesign gets built into the Next.js app.
+**Status:** Built. Ben approved all four round 9 pages ("yep lookin good"), and the redesign is now in the Next.js app on branch `claude/cool-dijkstra-r0vcq2`. It goes live once that branch is merged.
 
 ## How Ben wants to work
 
@@ -99,7 +99,16 @@ Files: [`prototypes/round9.html`](prototypes/round9.html) (Home) and [`prototype
 - **About** ([`prototypes/round9-about.html`](prototypes/round9-about.html)): intro, suit portrait (`aboutMe1.jpg`) and the attention box. Then three stat tiles (4.0 GPA, Dean's List, 4 years honour roll), "Why computer science" / "Why Guelph", interests and stack, and an "Off the keyboard" photo grid of the 8 sports. The personal/academic goals sections and the 5-photo strip from the live page were left out to keep it tight.
 - All four pages link to each other through the nav. On phones the nav shows only the name and Resume; the real build needs a menu button.
 
-**Waiting on Ben:** feedback on Experience and About; then build all four into the Next.js app. Also, should Wii Sports come off the live `/projects` page? (Not touched yet.)
+Ben's verdict on Experience and About: "yep lookin good."
+
+## Built into the site (Dec 20)
+- `app/site.css`: the round 9 CSS, ported almost as is. Fonts are IBM Plex via `next/font` (`--f-sans`, `--f-mono`, `--f-serif`). The bento grid class is `.bento` (not `.grid`, which collides with Tailwind's utility used by the report pages).
+- `lib/content.ts`: all page content (projects, roles, other work, leadership, awards, hobbies, writing). Each item's `th` is the worm's "thought".
+- `components/site/`: `Worm` (canvas + attention, mounted once in the layout; runs only on pages with `<main id="page">`, so the work-term reports stay clean; with reduced motion it skips drawing but the box still updates), `AttentionBox` (the docked readout; Worm fills it in), `Nav` (with a phone menu), `SiteFooter`, `Socials`, `SpotifyTile`, `GitHubTile`, `Icons`.
+- Pages: `/`, `/projects` (filters in `ProjectsView.tsx`), `/experience`, `/about`, and a new `/writing` that lists the two work-term reports. `/rbc-2026`, `/magnet-2026` and `/hobbies` are unchanged apart from the new nav and footer.
+- GitHub tile shows the last 26 weeks and a top-languages bar. Languages come from a new part of the existing GraphQL query in `lib/github.ts`; if that part fails, the contribution graph still shows.
+- Removed: old `Navbar`, `Footer`, `ScrollProgress`, `BackToTop`, `GitHubActivity`, `SpotifyStatus`. Wii Sports CV Bot is no longer on the site.
+ Also, should Wii Sports come off the live `/projects` page? (Not touched yet.)
 
 (Round 7's plan, kept for reference.) **Next step if Ben approves:** build it into the Next.js app (a client `<Creature>` component with a fixed canvas, plus the attention box), restyle the homepage, then bring Projects, Experience and About into the same style.
 

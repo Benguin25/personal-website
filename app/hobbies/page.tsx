@@ -70,7 +70,7 @@ export default function Hobbies() {
   ]
 
   return (
-    <div className="min-h-screen pt-16">
+    <main className="min-h-screen pt-16">
       {/* Hero Section */}
       <section className="relative section-padding">
         <div className="max-w-7xl mx-auto">
@@ -229,6 +229,6 @@ export default function Hobbies() {
           </motion.div>
         </div>
       </section>
-    </div>
+    </main>
   )
 }

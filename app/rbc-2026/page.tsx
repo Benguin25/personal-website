@@ -15,5 +15,9 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <WorkTermReport />
+  return (
+    <main>
+      <WorkTermReport />
+    </main>
+  )
 }

@@ -7,4 +7,4 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function Page() { return <Report /> }
+export default function Page() { return <main><Report /></main> }
