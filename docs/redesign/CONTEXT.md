@@ -2,7 +2,7 @@
 
 Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
 
-**Status:** still exploring (Round 5). **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
+**Status:** still exploring (Round 6). **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
 
 ## How Ben wants to work
 
@@ -56,7 +56,15 @@ The three ways to show it, all without a floating card:
 - **B · Margin notes:** the creature leaves an editorial "fig. 6 — Reservely · 64%" note beside whatever it picks, with a leader line and the one-line thought in serif italics. Nothing shows while it's just following you.
 - **C · Readout:** a ranked attention table (mono, hairlines) sits in the hero's right column as part of the layout. It shows what it's doing and its thought. Once you scroll past the hero, a one-line ticker takes over bottom-left.
 
-**Waiting on Ben:** A, B or C (or a mix), and whether the merged behavior feels right.
+**Ben's verdict (Dec 20):** picked **A · Wires**. He likes how the creature points at and brackets the buttons it's near. The prediction line was "too much, in your face", so drop prediction entirely. Wants a small readout box, done better. Doesn't like margin notes.
+
+### Round 6 (current): Wires + a small readout box
+File: [`prototypes/round6.html`](prototypes/round6.html), dark only, no tabs.
+- Attention as in Round 5, minus the "where you're going" candidate, so there's no forecast or dotted line.
+- Wires to everything it's weighing. The focus gets bright corner brackets; anything else above 20% gets faint ones. Brackets ease in and out.
+- Readout: a 264 px glass box docked to the page's left margin at the bottom. A live dot, the top 3 things with thin bars and percentages, and its one-line thought in serif italics. Collapsible. Full width on phones.
+
+**Waiting on Ben:** how Round 6 feels, especially the box's size and position.
 
 ## Content facts used (verified from the repo)
 - CS at the University of Guelph, statistics minor. Open to internship and co-op roles.
