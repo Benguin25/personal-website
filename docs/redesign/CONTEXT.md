@@ -1,0 +1,57 @@
+# Portfolio redesign: context handoff
+
+Ben wants to redo how his personal site looks and feels. He's keeping the content (projects, experience, work-term reports, hobbies) and changing the presentation to something "special". This file holds everything from the first exploration session (Dec 15–20, 2026), so a new Claude session can pick up without the old chat.
+
+**Status:** still exploring. **No changes have been made to the actual site code.** Ben wants to pick a direction from prototypes before anything gets built into the Next.js app.
+
+## How Ben wants to work
+
+- Show ideas as quick visual or interactive prototypes first. Ben chooses, then we build.
+- He wants it **bold but skimmable**: the concept can carry the whole look, but a recruiter must still find the resume, experience and projects within a few seconds.
+- He prefers **clean but crafted, weird/experimental, and something to play with.**
+- Static mockups don't convey interaction well. Build working prototypes.
+- He doesn't want preview artifacts left in his Claude account. Keep previews as files (like this folder).
+
+## What was tried, and how he reacted
+
+### Round 1: six static mockups. Verdict: "all of these suck"
+Files are in [`round1-concepts/`](round1-concepts/index.html).
+1. Jumbotron / box score: the career as a sports broadcast (he's been a ref and ump since 2019).
+2. Cartridge shelf: original handheld console, projects as game cartridges.
+3. The rink: top-down hockey rink with faceoff dots as the nav.
+4. Training run: the site as an ML training dashboard.
+5. Work mode / play mode: a boring spreadsheet that flips into a game board (the Board at Work joke).
+6. The zine: riso-print magazine.
+
+**Why they failed:** every one was the same layout (hero → table → cards) wearing a costume, so they felt gimmicky and samey. **Don't do themed skins.**
+
+### Round 2: three interactive prototypes
+- **Throw** (physics discs you grab and throw): "shit".
+- **Desk** (pan/zoom infinite canvas of cards): "ok but boring".
+- **Learn** (a live Q-learning agent on a grid learns the path to the site sections): "pretty cool but don't love it". This was the closest.
+
+References that shaped this round: Bruno Simon (3D drive-around portfolio), Rauno Freiberg and Paco Coursey (minimal, crafted), Lynn Fisher (yearly experimental redesigns). The lesson: **one genuinely fun interaction on top of a calm, well-made page.**
+
+### Round 3: four variations on Learn
+Cars evolving to drive a track shaped like "ben", a creature that **learns to follow the cursor** with a live "brain" panel, a visitor-coached agent, and a polished grid. **He liked Follow**: the cursor-following creature and the live brain panel. He **disliked that it had to learn first** (the clumsy start).
+
+### Round 4 (current): the follow creature, four brain panels
+Files are in [`prototypes/index.html`](prototypes/index.html). Open it in a browser; a pill at the bottom switches tabs. The creature is good at following from the first frame and roams the whole page (a fixed full-viewport canvas). The brain panel docks bottom-right and can be minimized.
+1. **Neural net:** a tiny 4→6→2 network steers the creature, and the panel draws it live (inputs: cursor left/right, cursor ahead, distance, its own speed; outputs: turn, throttle). It trains in the browser in about 50 ms at load by imitating a hand-written steering rule. A Node simulation confirmed it settles on a still cursor and trails a moving one by about 120 px.
+2. **Predicts you:** it forecasts where the cursor will be 0.6 s ahead (velocity plus turn rate) and cuts you off. A dotted ghost path shows the guess, and the panel shows a live accuracy score, your speed and your heading.
+3. **Ben's brain:** the creature's head is Ben's face. The panel shows now playing, last commit, current co-op and "on my mind". It uses **sample values** for now, but the site already has `app/api/spotify` and `app/api/github` routes that could feed it live.
+4. **Curious:** it swims over to whatever you hover (project cards, nav links, reports), circles it and highlights it. The panel shows attention bars and a one-line "thought". The thoughts are draft copy Ben should rewrite in his own voice.
+
+**Waiting on Ben:** which of these four (or which mix) to take forward, and what feels off. Suggested combos: Curious behavior with Ben's face as the head, or the neural-net panel with the attention bars.
+
+## Content facts used (verified from the repo)
+- CS at the University of Guelph, statistics minor. Open to internship and co-op roles.
+- Work: Magnet Forensics, Software Developer Co-op (Fall 2026); RBC, GenAI Engineer Intern (Summer 2026); Stealth startup (a16z-backed), Spatial Data Associate (May–Jun 2026); Code Ninjas, Lead Coding Instructor (2025); Riot Games, Brand Ambassador (2025); SharpStakes, Sales Intern (2025–now); OMHA referee (Dec 2019–now); MDBA umpire (Jun 2019–now).
+- Featured projects: Mario Kart Wii AI (16,197 races, best finish 2nd thanks to a Bullet Bill), Reservely ($3,000 Ontario grant, founder), Ashwood, Relay311, NephroRx (HackRx 2025), Board at Work (451 unit + 66 e2e tests), Bardown Hero, Wii Sports CV Bot. 15 projects in total on `/projects`.
+- Writing: RBC and Magnet work-term reports at `/rbc-2026` and `/magnet-2026`.
+- Avoid the team hockey photo (`hockey.JPG`): it shows other players' names.
+
+## Notes for building it for real
+- Stack: Next.js 14 app router, Tailwind, framer-motion (see `package.json`). The prototypes are plain HTML/JS with canvas, so the creature should port to a client component holding a fixed `<canvas>` plus a `requestAnimationFrame` loop. No new dependencies are needed.
+- Respect `prefers-reduced-motion`, keep the panel collapsible, and make sure the creature never blocks clicks (`pointer-events: none` on the canvas).
+- On mobile there's no hover. Follow the last touch point and let the panel sit inline in the hero.

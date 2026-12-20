@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio prototypes</title>
+<meta name="claude:search" content="Four prototypes of a personal portfolio where a small blue creature follows your cursor around the page, with a live brain panel in the corner. One shows its neural network firing, one predicts where your cursor is going, one shows the owner's live music, code and work, and one shows what the creature is curious about as you hover projects. Clean white pages with one blue accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf5);--mut:light-dark(#5b5a66,#a3a1b5);--acc:light-dark(#1d2bd8,#8a93ff);--on:light-dark(#fff,#0d0e18);--line:light-dark(#e6e6ee,#262840);--card:light-dark(#f4f5fa,#151728);--warm:light-dark(#e2541b,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.proto[hidden]{display:none}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);max-width:1320px;margin:0 auto}
+.top b{font-weight:600;font-size:18px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.top nav a{text-decoration:none;color:var(--mut);padding:10px 0}
+.top nav a:hover{color:var(--ink)}
+.top nav a.btn{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px}
+.hero{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px);min-height:clamp(460px,72svh,720px);display:flex;align-items:center}
+.htxt{max-width:640px}
+h1{font:600 clamp(48px,7vw,96px)/.98 'IBM Plex Sans',sans-serif;letter-spacing:-2.5px;margin:0 0 24px}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mut);margin:0 0 14px;max-width:560px}
+.lede b{color:var(--ink);font-weight:500}
+.num{font:500 22px 'IBM Plex Mono',monospace}
+.mono{font-family:'IBM Plex Mono',monospace}
+/* brain panel */
+.brainbox{position:fixed;right:16px;bottom:76px;z-index:12;width:356px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(20,17,40,.12);padding:16px 18px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bh b{font-weight:600}
+.bh button{width:36px;height:36px;border-radius:10px;border:0;background:var(--card);cursor:pointer;font-size:18px;line-height:1}
+.bb[hidden]{display:none}
+.bb{padding-top:10px}
+.note{color:var(--mut);font-size:13.5px;margin:8px 0 0}
+.kv{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px}
+.kv span{display:block;color:var(--mut);font-size:13px}
+@media(max-width:760px){.brainbox{position:static;width:auto;margin:8px max(4vw,16px) 0;box-shadow:none}.hero{min-height:auto;padding-top:24px;padding-bottom:24px}}
+.netcv,.spk{width:100%;display:block}
+.netcv{height:210px}.spk{height:44px;margin-top:8px}
+.row3{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.row3:first-child{border-top:0}
+.row3 .ic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--acc)}
+.row3 small{display:block;color:var(--mut);font-size:12.5px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:6px;vertical-align:-1px}
+.eq i{width:3px;background:var(--acc);border-radius:1px;animation:eq 0.9s infinite ease-in-out alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:14px}}
+.att{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.att div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px;font-size:14px}
+.att i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--card);overflow:hidden;display:block}
+.att i u{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .2s}
+.thought{margin:14px 0 0;padding:12px 14px;background:var(--card);border-radius:12px;font-size:15px;min-height:48px}
+.sample{font-size:12px;color:var(--mut);margin:10px 0 0}
+/* content */
+.sec{max-width:1320px;margin:0 auto;padding:64px max(4vw,16px) 0}
+.sec h2{font:600 clamp(28px,4vw,40px)/1.05 'IBM Plex Sans',sans-serif;margin:0 0 24px;letter-spacing:-.5px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.pc{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.pc div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h3{margin:0;font-size:19px;font-weight:600;line-height:1.2}
+.pc p{margin:0;color:var(--mut);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto!important;padding-top:6px}
+.links a{color:var(--acc);font-weight:500}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row span{color:var(--mut)}.row b{font-weight:600;font-size:18px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.doc{background:var(--card);border-radius:16px;padding:24px}
+.doc h3{margin:0 0 8px;font-size:22px;font-weight:600}
+.doc p{margin:0 0 10px;color:var(--mut)}
+.doc small{color:var(--mut);font-size:13px}
+.contact{padding-bottom:200px}
+.contact p{font-size:clamp(20px,3vw,28px);margin:0;line-height:1.4}
+.contact a{text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:4px}
+.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;align-items:center;background:#111;color:#fff;padding:5px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 16px);overflow-x:auto}
+.switch a{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;flex:none}
+.switch a[aria-current=page]{background:#fff;color:#111}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:9px}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section id="net" class="proto" hidden>
+  <header class="top"><b>Ben Probert</b><nav><a href="#net-projects">Projects</a><a href="#net-work">Work</a><a href="#net-writing">Writing</a><a class="btn" href="#net-contact">Resume</a></nav></header>
+  <div class="hero"><div class="htxt"><h1>Ben Probert</h1>
+    <p class="lede">CS at Guelph, statistics minor. I build AI agents, full-stack apps and games.</p>
+    <p class="lede">Move your mouse. <b>The blue thing is steered by a tiny neural network</b>, and you can watch it think in the corner.</p></div></div>
+  <aside class="brainbox" aria-label="The creature's neural network, live">
+    <div class="bh"><b>Its brain, live</b><button class="min" aria-label="Minimize" aria-expanded="true">–</button></div>
+    <div class="bb">
+      <canvas class="netcv" id="netcv" aria-label="Neural network diagram with connections lighting up as it steers"></canvas>
+      <div class="kv"><div><span>Turning</span><b class="num" id="n-turn">–</b></div><div><span>Throttle</span><b class="num" id="n-thr">–</b></div></div>
+      <p class="note" id="n-note">4 inputs, 6 hidden neurons, 2 outputs. Brighter lines are carrying more signal right now.</p>
+    </div>
+  </aside>
+  <div id="k-net"></div>
+</section>
+
+<section id="predict" class="proto" hidden>
+  <header class="top"><b>Ben Probert</b><nav><a href="#predict-projects">Projects</a><a href="#predict-work">Work</a><a href="#predict-writing">Writing</a><a class="btn" href="#predict-contact">Resume</a></nav></header>
+  <div class="hero"><div class="htxt"><h1>Ben Probert</h1>
+    <p class="lede">CS at Guelph, statistics minor. I build AI agents, full-stack apps and games.</p>
+    <p class="lede">Move your mouse in a curve. <b>It doesn't chase where you are. It guesses where you're going</b> and cuts you off. The dotted line is its guess.</p></div></div>
+  <aside class="brainbox" aria-label="The creature's prediction of your cursor">
+    <div class="bh"><b>Its forecast, live</b><button class="min" aria-label="Minimize" aria-expanded="true">–</button></div>
+    <div class="bb">
+      <div class="kv"><div><span>Guess accuracy</span><b class="num" id="p-acc">–</b></div><div><span>Your speed</span><b class="num" id="p-sp">0</b></div><div><span>You're heading</span><b class="num" id="p-dir" style="font-size:18px">still</b></div></div>
+      <canvas class="spk" id="pspark" aria-label="Recent prediction accuracy"></canvas>
+      <p class="note">Every tenth of a second it predicts where your cursor will be 0.6 s later, then checks itself.</p>
+    </div>
+  </aside>
+  <div id="k-predict"></div>
+</section>
+
+<section id="ben" class="proto" hidden>
+  <header class="top"><b>Ben Probert</b><nav><a href="#ben-projects">Projects</a><a href="#ben-work">Work</a><a href="#ben-writing">Writing</a><a class="btn" href="#ben-contact">Resume</a></nav></header>
+  <div class="hero"><div class="htxt"><h1>Ben Probert</h1>
+    <p class="lede">CS at Guelph, statistics minor. I build AI agents, full-stack apps and games.</p>
+    <p class="lede">That's me following you around. <b>My brain, right now, is in the corner.</b></p></div></div>
+  <aside class="brainbox" aria-label="What Ben is up to right now">
+    <div class="bh"><b>Ben's brain, right now</b><button class="min" aria-label="Minimize" aria-expanded="true">–</button></div>
+    <div class="bb">
+      <div class="row3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div><small>Listening to <span class="eq"><i></i><i></i><i></i></span></small>Song title · Artist</div></div>
+      <div class="row3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h5M16 12h5"/></svg></span><div><small>Last commit · bardown-hero · 2 h ago</small>Commit message goes here</div></div>
+      <div class="row3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><small>Working at</small>Magnet Forensics · Software Developer Co-op</div></div>
+      <div class="row3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3zM9 21h6"/></svg></span><div><small>On my mind</small><span id="b-mind">Mario Kart Wii AI</span></div></div>
+      <p class="sample">Sample values. On the real site these come live from the Spotify and GitHub routes it already has.</p>
+    </div>
+  </aside>
+  <div id="k-ben"></div>
+</section>
+
+<section id="curious" class="proto" hidden>
+  <header class="top"><b>Ben Probert</b><nav><a href="#curious-projects" data-name="The Projects link" data-th="Projects! The good stuff is down there.">Projects</a><a href="#curious-work" data-name="The Work link" data-th="Magnet, RBC, a stealth startup. Busy year.">Work</a><a href="#curious-writing" data-name="The Writing link" data-th="He writes a report after every co-op. Honest ones.">Writing</a><a class="btn" href="#curious-contact" data-name="The Resume button" data-th="The resume. Bold move. I respect it.">Resume</a></nav></header>
+  <div class="hero"><div class="htxt"><h1>Ben Probert</h1>
+    <p class="lede">CS at Guelph, statistics minor. I build AI agents, full-stack apps and games.</p>
+    <p class="lede">The blue thing is curious. <b>Point at something and it goes over to have a look.</b> Its attention is in the corner.</p></div></div>
+  <aside class="brainbox" aria-label="What the creature is paying attention to">
+    <div class="bh"><b>What it's looking at</b><button class="min" aria-label="Minimize" aria-expanded="true">–</button></div>
+    <div class="bb">
+      <div class="att" id="att"></div>
+      <p class="thought" id="thought">Just following you around.</p>
+    </div>
+  </aside>
+  <div id="k-curious"></div>
+</section>
+
+<nav class="switch" aria-label="Prototypes">
+  <a href="#net" data-k="net">1 · Neural net</a><a href="#predict" data-k="predict">2 · Predicts you</a><a href="#ben" data-k="ben">3 · Ben's brain</a><a href="#curious" data-k="curious">4 · Curious</a>
+</nav>
+
+<script>
+{
+const GH='https://github.com/',YT='https://youtu.be/';
+const P=[
+ ['Mario Kart Wii AI','img/mk.png','A reinforcement-learning agent I trained from scratch: three days, four copies of the game, 16,197 races. It sees only 140×75 greyscale frames. Best finish against Hard CPUs: 2nd, thanks to a Bullet Bill.',[['Watch',YT+'WBZlRaRTnds'],['Code',GH+'Benguin25/mario-kart-wii-ai']],'16,197 races, and it still needed a Bullet Bill.'],
+ ['Reservely','../../../public/images/goodImage6.jpg','Low-cost reservations for small restaurants and cafes, with a plug-and-play booking link. Backed by $3,000 in non-dilutive Ontario government funding.',[['Live','https://reservely.ca/for-businesses'],['Watch',YT+'USoM37xQ0Oc']],'That booth photo is him. He founded this one.'],
+ ['Ashwood','../../../public/images/ashwood.png','Severity-ranked ER triage. Claude extracts clinical findings; a CTAS rules engine sets priority with an auditable explanation.',[['Code',GH+'Benguin25/ashwood']],'The AI reads symptoms, the rules decide who goes first. Smart split.'],
+ ['Relay311','../../../public/images/relay311.png','Call and describe a city issue naturally. Vapi transcribes it and a pipeline turns it into a structured, routed service request.',[['Watch',YT+'Q77brk22QoM'],['Code',GH+'coltonalmeida/Relay311']],'You just call and complain. It does the paperwork.'],
+ ['NephroRx','../../../public/images/nephrorx.png','Medication dosing for chronic kidney disease, with 3D kidney models from MRI/CT and OCR-powered eGFR dosing. Built at HackRx 2025.',[['Live','https://nephrorx.app/'],['Watch',YT+'Yyc4ZI_9fSk']],'3D kidneys from an MRI. At a hackathon.'],
+ ['Board at Work','../../../public/images/boardatwork.png','Six daily puzzles disguised as workplace apps, sharing one engine. 451 unit tests and 66 end-to-end tests.',[['Code',GH+'Benguin25/boardatwork']],'Puzzles that look like work. Your boss will never know.'],
+ ['Bardown Hero','../../../public/images/bardownhero.png','Arcade hockey for mobile. Swipe to pass, bank and shoot through a 32-level career with reactive goalies and powerups.',[['Code',GH+'Benguin25/bardown-hero']],'Hockey, but the puck curves like it means it.'],
+ ['Wii Sports CV Bot','../../../public/images/wiisportscv.png','OpenCV tracks the pitch in Wii Sports Home Run Derby and swings automatically, with a live calibration overlay.',[['Code',GH+'Benguin25/wiiSportsScript']],'A bot that never misses a fastball. Feels like cheating.']
+];
+const X=[['Fall 2026','Magnet Forensics','Software Developer Co-op'],['Summer 2026','RBC','GenAI Engineer Intern'],['Spring 2026','Stealth startup (a16z)','Spatial Data Associate'],['2025','Code Ninjas','Lead Coding Instructor'],['2025','Riot Games','Brand Ambassador'],['2025 – now','SharpStakes','Sales Intern'],['2019 – now','Ontario Minor Hockey Association','Referee'],['2019 – now','Markham District Baseball Association','Umpire']];
+const W=[['RBC work-term report','Summer 2026 · GenAI Engineer Intern','Cleaned up a repo that maps business processes from documents, made its outputs readable, and wired it into a faithfulness evaluation so its outputs could be trusted.','/rbc-2026','Making AI answers you can actually trust. Good read.'],['Magnet Forensics work-term report','Fall 2026 · Software Developer Co-op','Built artifacts for cookies and address-bar shortcuts across Chromium-based browsers, and worked on what Windows scheduled-task timestamps actually mean.','/magnet-2026','Turns out a timestamp can mean three different things.']];
+const content=pre=>`
+<section class="sec" id="${pre}-projects"><h2>Projects</h2><div class="pgrid">${P.map(p=>`<article class="pc" data-name="${p[0]}" data-th="${p[4]}"><img src="${p[1]}" alt="" loading="lazy"><div><h3>${p[0]}</h3><p>${p[2]}</p><p class="links">${p[3].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</p></div></article>`).join('')}</div></section>
+<section class="sec" id="${pre}-work"><h2>Work</h2><div class="rows">${X.map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div></section>
+<section class="sec" id="${pre}-writing"><h2>Writing</h2><div class="docs">${W.map(w=>`<article class="doc" data-name="${w[0]}" data-th="${w[4]}"><h3>${w[0]}</h3><p>${w[2]}</p><small>${w[1]} · full report at ${w[3]} on the real site</small></article>`).join('')}</div></section>
+<section class="sec contact" id="${pre}-contact"><h2>Say hi</h2><p><a href="mailto:bprobert@uoguelph.ca" data-name="His email" data-th="Say hi. He answers.">bprobert@uoguelph.ca</a> · <a href="${GH}Benguin25" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/benjamin-probert/" target="_blank" rel="noopener">LinkedIn</a> · Resume (PDF on the real site)</p></section>`;
+const KS=['net','predict','ben','curious'];
+KS.forEach(k=>document.getElementById('k-'+k).innerHTML=content(k));
+document.querySelectorAll('.min').forEach(b=>b.onclick=()=>{const bb=b.closest('.brainbox').querySelector('.bb');bb.hidden=!bb.hidden;b.textContent=bb.hidden?'+':'–';b.setAttribute('aria-expanded',!bb.hidden)});
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+let cc={},ct=0;const col=v=>{const n=performance.now();if(n-ct>1000){cc={};ct=n}if(!cc[v]){probe.style.color=`var(${v})`;cc[v]=getComputedStyle(probe).color}return cc[v]};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(cv,w,h){const d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+let active='';
+
+/* ---------- pointer ---------- */
+const M={x:innerWidth*.6,y:innerHeight*.45,t:-1e9,hist:[],over:null};
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now();M.hist.push({x:M.x,y:M.y,t:M.t});while(M.hist.length&&M.t-M.hist[0].t>500)M.hist.shift()},{passive:true});
+addEventListener('pointerdown',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now()},{passive:true});
+addEventListener('pointerover',e=>{M.over=e.target.closest&&e.target.closest('[data-th]')});
+let wt=0;
+function target(now,dt){if(now-M.t<2500)return[M.x,M.y];wt+=dt;return[innerWidth*(.55+.3*Math.sin(wt*.45)),innerHeight*(.5+.25*Math.sin(wt*.7+1))]}
+
+/* ---------- the creature ---------- */
+const fx=document.getElementById('fx');let cfx=null,vw=0,vh=0;
+const C={x:innerWidth*.7,y:innerHeight*.6,vx:0,vy:0,h:Math.PI,v:0,seg:[],lookX:0,lookY:0};
+for(let i=0;i<11;i++)C.seg.push([C.x+i*9,C.y]);
+const face=new Image();face.src='../../../public/images/goodImage6.jpg';
+function steer(tx,ty,dt,maxS){const dx=tx-C.x,dy=ty-C.y,d=Math.hypot(dx,dy)||1,sp=maxS*Math.min(1,d/170);let ax=dx/d*sp-C.vx,ay=dy/d*sp-C.vy;const f=Math.hypot(ax,ay),lim=1800*dt;if(f>lim){ax*=lim/f;ay*=lim/f}C.vx+=ax;C.vy+=ay;C.x+=C.vx*dt;C.y+=C.vy*dt;C.v=Math.hypot(C.vx,C.vy);if(C.v>8)C.h=Math.atan2(C.vy,C.vx)}
+function body(){C.seg[0]=[C.x,C.y];for(let i=1;i<C.seg.length;i++){const p=C.seg[i-1],s=C.seg[i],dx=p[0]-s[0],dy=p[1]-s[1],d=Math.hypot(dx,dy)||1,L=i===1?12:8;if(d>L){s[0]+=dx*(d-L)/d;s[1]+=dy*(d-L)/d}}}
+function drawCreature(c,tx,ty,photo){
+  const acc=col('--acc'),bg=col('--bg'),n=C.seg.length;
+  for(let i=n-1;i>=1;i--){const [x,y]=C.seg[i];c.globalAlpha=.25+.6*(1-i/n);c.fillStyle=acc;c.beginPath();c.arc(x,y,3+9*(1-i/n),0,7);c.fill()}c.globalAlpha=1;
+  const R=photo?20:13;c.fillStyle=acc;c.beginPath();c.arc(C.x,C.y,R+(photo?3:0),0,7);c.fill();
+  if(photo&&face.complete&&face.naturalWidth){c.save();c.beginPath();c.arc(C.x,C.y,R,0,7);c.clip();const fw=face.naturalWidth,s=fw*.2;c.drawImage(face,fw*.49-s/2,face.naturalHeight*.27-s/2,s,s,C.x-R,C.y-R,R*2,R*2);c.restore();return}
+  const a=Math.atan2(ty-C.y,tx-C.x);C.lookX+=(Math.cos(a)-C.lookX)*.2;C.lookY+=(Math.sin(a)-C.lookY)*.2;
+  const px=-Math.sin(C.h),py=Math.cos(C.h);
+  for(const s of [-1,1]){const ex=C.x+Math.cos(C.h)*4+px*s*5,ey=C.y+Math.sin(C.h)*4+py*s*5;c.fillStyle=bg;c.beginPath();c.arc(ex,ey,3.8,0,7);c.fill();c.fillStyle='#14110f';c.beginPath();c.arc(ex+C.lookX*1.6,ey+C.lookY*1.6,1.9,0,7);c.fill()}
+}
+
+/* ---------- 1 · neural net (trained at load by imitating a steering rule) ---------- */
+const NI=4,NHd=6,NO=2;
+const Wn={w1:Array.from({length:NHd*NI},()=>(Math.random()-.5)*1.2),b1:new Array(NHd).fill(0),w2:Array.from({length:NO*NHd},()=>(Math.random()-.5)*1.2),b2:new Array(NO).fill(0)};
+const act={i:new Array(NI).fill(0),h:new Array(NHd).fill(0),o:new Array(NO).fill(0)};
+function fwd(inp,save){const h=[],o=[];for(let j=0;j<NHd;j++){let s=Wn.b1[j];for(let i=0;i<NI;i++)s+=Wn.w1[j*NI+i]*inp[i];h[j]=Math.tanh(s)}for(let k=0;k<NO;k++){let s=Wn.b2[k];for(let j=0;j<NHd;j++)s+=Wn.w2[k*NHd+j]*h[j];o[k]=s}if(save){act.i=inp;act.h=h;act.o=o}return{h,o}}
+const expert=(ra,dn,c)=>[Math.tanh(2.4*ra),2*(Math.min(1,dn*1.6)*(.4+.6*(c+1)/2))-1];
+const t0=performance.now();
+for(let n=0;n<60000;n++){const ra=(Math.random()*2-1)*Math.PI,dn=Math.random()*1.3,sp=Math.random(),inp=[Math.sin(ra),Math.cos(ra),dn,sp],y=expert(ra,dn,inp[1]),{h,o}=fwd(inp),lr=n<40000?.03:.01;
+  const go=[o[0]-y[0],o[1]-y[1]];for(let j=0;j<NHd;j++){let gh=0;for(let k=0;k<NO;k++){gh+=go[k]*Wn.w2[k*NHd+j];Wn.w2[k*NHd+j]-=lr*go[k]*h[j]}gh*=1-h[j]*h[j];for(let i=0;i<NI;i++)Wn.w1[j*NI+i]-=lr*gh*inp[i];Wn.b1[j]-=lr*gh}for(let k=0;k<NO;k++)Wn.b2[k]-=lr*go[k]}
+const trainMs=Math.max(1,Math.round(performance.now()-t0));
+document.getElementById('n-note').textContent=`4 inputs, 6 hidden neurons, 2 outputs. Trained in your browser in ${trainMs} ms, before the page appeared, by copying a hand-written steering rule 60,000 times.`;
+function netMove(tx,ty,dt){const dx=tx-C.x,dy=ty-C.y,d=Math.hypot(dx,dy);let ra=Math.atan2(dy,dx)-C.h;ra=Math.atan2(Math.sin(ra),Math.cos(ra));
+  const {o}=fwd([Math.sin(ra),Math.cos(ra),Math.min(1.3,d/300),C.v/480],true),turn=Math.max(-1,Math.min(1,o[0])),thr=Math.max(0,Math.min(1,(o[1]+1)/2));
+  C.h+=turn*6*dt;C.v+=(thr*480-C.v)*Math.min(1,dt*7);C.vx=Math.cos(C.h)*C.v;C.vy=Math.sin(C.h)*C.v;C.x+=C.vx*dt;C.y+=C.vy*dt;
+  document.getElementById('n-turn').textContent=(turn<-.05?'left ':turn>.05?'right ':'straight ')+Math.abs(turn).toFixed(2);document.getElementById('n-thr').textContent=Math.round(thr*100)+'%'}
+const ncv=document.getElementById('netcv');let cn=null;
+function drawNet(){const w=ncv.clientWidth,h=ncv.clientHeight;if(!w)return;if(!cn||ncv.width!==Math.round(w*(devicePixelRatio||1)))cn=fit(ncv,w,h);const c=cn,acc=col('--acc'),warm=col('--warm'),ink=col('--ink'),mut=col('--mut'),line=col('--line');c.clearRect(0,0,w,h);
+  const L=[NI,NHd,NO],xs=[92,w/2+10,w-70],pos=L.map((n,l)=>Array.from({length:n},(_,i)=>[xs[l],h*(i+1)/(n+1)]));
+  const edge=(a,b,wt,sig)=>{c.strokeStyle=wt>0?acc:warm;c.globalAlpha=Math.min(.95,.08+Math.abs(sig)*.9);c.lineWidth=.6+Math.min(3,Math.abs(wt)*1.2);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()};
+  for(let j=0;j<NHd;j++)for(let i=0;i<NI;i++)edge(pos[0][i],pos[1][j],Wn.w1[j*NI+i],act.i[i]*Wn.w1[j*NI+i]);
+  for(let k=0;k<NO;k++)for(let j=0;j<NHd;j++)edge(pos[1][j],pos[2][k],Wn.w2[k*NHd+j],act.h[j]*Wn.w2[k*NHd+j]);c.globalAlpha=1;
+  const vals=[act.i,act.h,act.o.map(v=>Math.max(-1,Math.min(1,v)))];
+  pos.forEach((ly,l)=>ly.forEach(([x,y],i)=>{const v=vals[l][i]||0;c.fillStyle=col('--bg');c.beginPath();c.arc(x,y,9,0,7);c.fill();c.globalAlpha=Math.min(1,Math.abs(v));c.fillStyle=v>=0?acc:warm;c.fill();c.globalAlpha=1;c.strokeStyle=line;c.lineWidth=1.5;c.stroke()}));
+  c.font='500 12px IBM Plex Sans';c.fillStyle=mut;c.textBaseline='middle';c.textAlign='right';['you: left/right','you: ahead','distance','its speed'].forEach((t,i)=>c.fillText(t,xs[0]-14,pos[0][i][1]));c.textAlign='left';['turn','throttle'].forEach((t,i)=>c.fillText(t,xs[2]+14,pos[2][i][1]))}
+
+/* ---------- 2 · predicts your move ---------- */
+const PR={pending:[],acc:null,hist:[],sp:0,om:0,last:0,path:[]};
+function forecast(T){const H=M.hist;if(H.length<3)return{x:M.x,y:M.y,path:[]};const now=H[H.length-1],find=ms=>{for(let i=H.length-1;i>=0;i--)if(now.t-H[i].t>=ms)return H[i];return H[0]};
+  const a=find(70),b=find(160),dt1=Math.max(.016,(now.t-a.t)/1000),vx=(now.x-a.x)/dt1,vy=(now.y-a.y)/dt1,sp=Math.hypot(vx,vy),dt2=Math.max(.016,(a.t-b.t)/1000),vx2=(a.x-b.x)/dt2,vy2=(a.y-b.y)/dt2;
+  let om=0;if(sp>60&&Math.hypot(vx2,vy2)>60){om=Math.atan2(vy,vx)-Math.atan2(vy2,vx2);om=Math.atan2(Math.sin(om),Math.cos(om))/((now.t-b.t)/2000)}om=Math.max(-7,Math.min(7,om));
+  const idle=performance.now()-now.t>120;PR.sp=idle?0:sp;PR.om=idle?0:om;if(idle)return{x:now.x,y:now.y,path:[]};
+  let x=now.x,y=now.y,an=Math.atan2(vy,vx),s=sp;const path=[[x,y]],st=.03;for(let t=0;t<T;t+=st){an+=om*st;s*=.985;x+=Math.cos(an)*s*st;y+=Math.sin(an)*s*st;path.push([x,y])}return{x,y,path}}
+const psp=document.getElementById('pspark');let cps=null;
+function predictTick(now){const f=forecast(.6);PR.path=f.path;
+  if(now-PR.last>100){PR.last=now;if(PR.sp>90)PR.pending.push({t:now,x:f.x,y:f.y})}
+  while(PR.pending.length&&now-PR.pending[0].t>=600){const p=PR.pending.shift(),e=Math.hypot(p.x-M.x,p.y-M.y),a=Math.max(0,1-e/260);PR.acc=PR.acc===null?a:PR.acc*.9+a*.1;PR.hist.push(a);if(PR.hist.length>60)PR.hist.shift()}
+  document.getElementById('p-acc').textContent=PR.acc===null?'–':Math.round(PR.acc*100)+'%';document.getElementById('p-sp').textContent=Math.round(PR.sp);
+  document.getElementById('p-dir').textContent=PR.sp<40?'still':Math.abs(PR.om)<.6?'straight':PR.om<0?'curving left':'curving right';
+  const w=psp.clientWidth,h=psp.clientHeight;if(w){if(!cps||psp.width!==Math.round(w*(devicePixelRatio||1)))cps=fit(psp,w,h);cps.clearRect(0,0,w,h);if(PR.hist.length>1){cps.strokeStyle=col('--acc');cps.lineWidth=2;cps.beginPath();PR.hist.forEach((v,i)=>{const x=i/(PR.hist.length-1)*w,y=h-3-v*(h-6);i?cps.lineTo(x,y):cps.moveTo(x,y)});cps.stroke()}}
+  const k=Math.min(f.path.length-1,Math.round(.45/.03));return f.path.length?f.path[k]:[f.x,f.y]}
+
+/* ---------- 3 · Ben's brain ---------- */
+const minds=['Mario Kart Wii AI','Bardown Hero','Board at Work','Ashwood'];let mi=0;
+setInterval(()=>{if(active!=='ben')return;mi=(mi+1)%minds.length;document.getElementById('b-mind').textContent=minds[mi]},3500);
+
+/* ---------- 4 · curious ---------- */
+const attEl=document.getElementById('att'),thEl=document.getElementById('thought');let lastTh='',attT=0;
+function curiousTick(now){
+  const els=[...document.querySelectorAll('#curious [data-th]')],items=[];
+  for(const el of els){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)continue;const cx=Math.min(Math.max(M.x,r.left),r.right),cy=Math.min(Math.max(M.y,r.top),r.bottom),d=Math.hypot(M.x-cx,M.y-cy),hov=M.over===el;items.push({el,r,name:el.dataset.name,th:el.dataset.th,s:hov?6:2.2*Math.exp(-d/160)})}
+  items.push({name:'Your cursor',s:1,cursor:true});const sum=items.reduce((a,b)=>a+b.s,0);items.sort((a,b)=>b.s-a.s);
+  if(now-attT>120){attT=now;attEl.innerHTML=items.slice(0,4).map(it=>`<div><span>${it.name}</span><span class="mono" style="text-align:right">${Math.round(100*it.s/sum)}%</span><i><u style="width:${(100*it.s/sum).toFixed(1)}%"></u></i></div>`).join('')}
+  const top=items[0];const th=top.cursor?'Just following you around.':top.th;if(th!==lastTh){lastTh=th;thEl.textContent=th}
+  if(top.cursor||top.s<1.2)return{t:[M.x,M.y]};
+  const r=top.r,orb=now/700;return{t:[Math.min(r.right-16,Math.max(r.left+16,r.right-30+Math.cos(orb)*18)),Math.max(r.top+16,r.top+22+Math.sin(orb)*14)],ring:r}}
+
+/* ---------- loop ---------- */
+let lt=0;
+function frame(now){
+  const dt=Math.min(.05,(now-(lt||now))/1000);lt=now;
+  if(vw!==innerWidth||vh!==innerHeight){vw=innerWidth;vh=innerHeight;cfx=fit(fx,vw,vh)}
+  const c=cfx;c.clearRect(0,0,vw,vh);
+  let [tx,ty]=target(now,dt),ring=null,photo=false;
+  if(active==='net'){netMove(tx,ty,dt);drawNet()}
+  else if(active==='predict'){if(now-M.t<2500){const p=predictTick(now);[tx,ty]=p}else predictTick(now);steer(tx,ty,dt,520);
+    if(PR.path.length>2){c.strokeStyle=col('--acc');c.lineWidth=2;c.setLineDash([2,7]);c.lineCap='round';c.beginPath();PR.path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);const e=PR.path[PR.path.length-1];c.beginPath();c.arc(e[0],e[1],7,0,7);c.stroke()}}
+  else if(active==='ben'){photo=true;steer(tx,ty,dt,380)}
+  else if(active==='curious'){const r=curiousTick(now);[tx,ty]=r.t;ring=r.ring;steer(tx,ty,dt,400)}
+  if(active==='net'){}
+  C.x=Math.max(-40,Math.min(vw+40,C.x));C.y=Math.max(-40,Math.min(vh+40,C.y));
+  if(ring){c.strokeStyle=col('--acc');c.lineWidth=2;c.globalAlpha=.7;c.beginPath();c.roundRect?c.roundRect(ring.left-6,ring.top-6,ring.width+12,ring.height+12,18):c.rect(ring.left-6,ring.top-6,ring.width+12,ring.height+12);c.stroke();c.globalAlpha=1}
+  body();drawCreature(c,tx,ty,photo);
+  requestAnimationFrame(frame)}
+
+/* ---------- routing ---------- */
+function route(){const h=location.hash.slice(1);if(!KS.includes(h)&&active)return;const k=KS.includes(h)?h:'net';if(k===active)return;active=k;
+  KS.forEach(n=>document.getElementById(n).hidden=n!==k);document.querySelectorAll('.switch a').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);lastTh='';}
+addEventListener('hashchange',route);route();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

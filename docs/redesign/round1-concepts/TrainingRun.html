@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Run concept</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0f0d}
+a{color:#4ade80;text-decoration:none}a:hover{color:#86efac}
+.grid{background-image:linear-gradient(#18221d 1px,transparent 1px),linear-gradient(90deg,#18221d 1px,transparent 1px);background-size:40px 40px}
+</style>
+
+</head>
+<body>
+
+
+<div style="min-height: 1640px; background: #0b0f0d; color: #d7e2dc; font-family: 'IBM Plex Sans', sans-serif">
+  <nav style="max-width: 1200px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono'; font-size: 14px; border-bottom: 1px solid #1f2a25">
+    <span><span style="color: #4ade80">●</span> runs / <b style="color: #fff">ben-probert</b> / live</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+      <a href="#ckpt" style="color: #a9bbb2">checkpoints</a><a href="#ep" style="color: #a9bbb2">episodes</a><a href="#logs" style="color: #a9bbb2">logs</a><a href="#config" style="color: #a9bbb2">config.yaml</a>
+      <a href="#resume" style="border: 1px solid #4ade80; padding: 10px 14px; border-radius: 6px">export resume.pdf</a>
+    </div>
+  </nav>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 48px 40px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+      <div style="font-family: 'IBM Plex Mono'; font-size: 13px; color: #8fa39a">agent: human · env: University of Guelph · status: <span style="color: #4ade80">TRAINING</span></div>
+      <h1 style="margin: 0; font-size: 84px; font-weight: 700; line-height: .95; color: #fff; letter-spacing: -2px">Ben Probert</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 540px">CS student, Statistics minor. I build AI agents, full-stack apps and games, then watch them do something I didn't expect.</p>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: 'IBM Plex Mono'; max-width: 560px">
+        <div style="background: #111815; border: 1px solid #1f2a25; border-radius: 8px; padding: 14px"><div style="font-size: 11px; color: #8fa39a">checkpoints</div><div style="font-size: 28px; color: #fff">15</div></div>
+        <div style="background: #111815; border: 1px solid #1f2a25; border-radius: 8px; padding: 14px"><div style="font-size: 11px; color: #8fa39a">episodes (jobs)</div><div style="font-size: 28px; color: #fff">9</div></div>
+        <div style="background: #111815; border: 1px solid #1f2a25; border-radius: 8px; padding: 14px"><div style="font-size: 11px; color: #8fa39a">open to</div><div style="font-size: 18px; color: #4ade80; padding-top: 7px">co-op</div></div>
+      </div>
+    </div>
+    <div style="flex: 0 1 420px; display: flex; flex-direction: column; gap: 12px">
+      <div style="position: relative; height: 330px">
+        <img src="../../../public/images/goodImage6.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 300px; height: 220px; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.3) brightness(.55); border: 1px solid #2d3b34; border-radius: 6px">
+        <img src="../../../public/images/goodImage6.jpg" alt="" style="position: absolute; left: 36px; top: 34px; width: 300px; height: 220px; object-fit: cover; object-position: 50% 24%; filter: grayscale(1) contrast(1.3) brightness(.7); border: 1px solid #2d3b34; border-radius: 6px">
+        <img src="../../../public/images/goodImage6.jpg" alt="" style="position: absolute; left: 72px; top: 68px; width: 300px; height: 220px; object-fit: cover; object-position: 50% 28%; filter: grayscale(1) contrast(1.3) brightness(.85); border: 1px solid #2d3b34; border-radius: 6px">
+        <img src="../../../public/images/goodImage6.jpg" alt="Ben Probert" style="position: absolute; left: 108px; top: 102px; width: 300px; height: 220px; object-fit: cover; object-position: 50% 32%; filter: grayscale(1) contrast(1.25); border: 2px solid #4ade80; border-radius: 6px">
+      </div>
+      <div style="font-family: 'IBM Plex Mono'; font-size: 12px; color: #8fa39a; line-height: 1.5">obs[t-3 … t] · 4 stacked greyscale frames: how my Mario Kart agent sees the world, and now how you see me.</div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 0">
+    <div class="grid" style="background-color: #0e1411; border: 1px solid #1f2a25; border-radius: 12px; padding: 20px 24px 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: 'IBM Plex Mono'; font-size: 13px; margin-bottom: 10px"><span style="color: #fff">reward / career <span style="color: #8fa39a">(not to scale, obviously)</span></span><span style="color: #8fa39a">smoothing 0.6 · <span style="color: #4ade80">━ ben</span> · <span style="color: #fb923c">┅ baseline</span></span></div>
+      <div style="position: relative; height: 230px">
+        <svg aria-hidden="true" viewBox="0 0 1100 230" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <path d="M0 210 L180 200 L320 185 L460 170 L600 150 L740 120 L860 85 L960 60 L1100 30" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 6"></path>
+          <path d="M0 215 C60 205 90 220 140 200 S220 190 260 175 S330 185 380 150 S460 160 520 120 S600 130 660 95 S760 110 820 60 S920 70 980 40 S1060 30 1100 18" fill="none" stroke="#4ade80" stroke-width="3"></path>
+        </svg>
+        <span style="position: absolute; left: 22%; top: 58%; font-family: 'IBM Plex Mono'; font-size: 11px; color: #d7e2dc">◆ Code Ninjas</span>
+        <span style="position: absolute; left: 45%; top: 38%; font-family: 'IBM Plex Mono'; font-size: 11px; color: #d7e2dc">◆ Stealth (a16z)</span>
+        <span style="position: absolute; left: 60%; top: 24%; font-family: 'IBM Plex Mono'; font-size: 11px; color: #d7e2dc">◆ RBC GenAI</span>
+        <span style="position: absolute; left: 80%; top: 4%; font-family: 'IBM Plex Mono'; font-size: 11px; color: #d7e2dc">◆ Magnet Forensics</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 48px 40px 80px; display: flex; flex-wrap: wrap; gap: 32px">
+    <div id="ckpt" style="flex: 1 1 560px; min-width: 0">
+      <h2 style="margin: 0 0 16px; font-size: 24px; color: #fff">Checkpoints <span style="font-family: 'IBM Plex Mono'; font-size: 13px; color: #8fa39a; font-weight: 400">· projects, best first</span></h2>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 16px; background: #111815; border: 1px solid #1f2a25; border-radius: 10px; padding: 12px; align-items: center"><img src="../prototypes/img/mk.png" alt="" style="width: 120px; height: 72px; object-fit: cover; border-radius: 6px; filter: grayscale(.3)"><div style="flex: 1; min-width: 0"><div style="font-family: 'IBM Plex Mono'; font-size: 12px; color: #4ade80">ckpt_mkwii · 16,197 races</div><b style="color: #fff; font-size: 17px">Mario Kart Wii AI</b><div style="font-size: 14px; color: #a9bbb2">eval vs Hard CPUs: best 2nd (Bullet Bill assisted)</div></div></div>
+        <div style="display: flex; gap: 16px; background: #111815; border: 1px solid #1f2a25; border-radius: 10px; padding: 12px; align-items: center"><img src="../../../public/images/ashwood.png" alt="" style="width: 120px; height: 72px; object-fit: cover; border-radius: 6px; filter: grayscale(.3)"><div style="flex: 1; min-width: 0"><div style="font-family: 'IBM Plex Mono'; font-size: 12px; color: #4ade80">ckpt_ashwood · claude + rules engine</div><b style="color: #fff; font-size: 17px">Ashwood</b><div style="font-size: 14px; color: #a9bbb2">ER triage with an auditable CTAS priority</div></div></div>
+        <div style="display: flex; gap: 16px; background: #111815; border: 1px solid #1f2a25; border-radius: 10px; padding: 12px; align-items: center"><img src="../../../public/images/relay311.png" alt="" style="width: 120px; height: 72px; object-fit: cover; border-radius: 6px; filter: grayscale(.3)"><div style="flex: 1; min-width: 0"><div style="font-family: 'IBM Plex Mono'; font-size: 12px; color: #4ade80">ckpt_relay311 · hackathon</div><b style="color: #fff; font-size: 17px">Relay311</b><div style="font-size: 14px; color: #a9bbb2">voice calls → structured city service requests</div></div></div>
+      </div>
+    </div>
+    <div id="ep" style="flex: 1 1 400px; min-width: 0">
+      <h2 style="margin: 0 0 16px; font-size: 24px; color: #fff">Episodes <span style="font-family: 'IBM Plex Mono'; font-size: 13px; color: #8fa39a; font-weight: 400">· tail -f experience.log</span></h2>
+      <div style="background: #050806; border: 1px solid #1f2a25; border-radius: 10px; padding: 18px; font-family: 'IBM Plex Mono'; font-size: 13px; line-height: 2; color: #a9bbb2; overflow-x: auto; white-space: nowrap">
+        <div><span style="color: #8fa39a">[2026-09]</span> <span style="color: #fff">magnet_forensics</span> sw_dev_coop <a href="#r">report.md</a></div>
+        <div><span style="color: #8fa39a">[2026-06]</span> <span style="color: #fff">rbc</span> genai_engineer <a href="#r">report.md</a></div>
+        <div><span style="color: #8fa39a">[2026-05]</span> <span style="color: #fff">stealth_a16z</span> spatial_data</div>
+        <div><span style="color: #8fa39a">[2025-06]</span> <span style="color: #fff">code_ninjas</span> lead_instructor</div>
+        <div><span style="color: #8fa39a">[2025-06]</span> <span style="color: #fff">riot_games</span> brand_ambassador</div>
+        <div><span style="color: #8fa39a">[2019-12]</span> <span style="color: #fff">omha</span> referee <span style="color: #fb923c">still_running</span></div>
+        <div><span style="color: #4ade80">▌</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+</body>
+</html>
