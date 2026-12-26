@@ -7,7 +7,7 @@ import { LINKS } from '@/lib/content'
 
 const PAGES = [
   { href: '/', label: 'Home', th: 'Back to the start.' },
-  { href: '/projects', label: 'Projects', th: 'Fourteen projects. Start with the Mario Kart one.' },
+  { href: '/projects', label: 'Projects', th: 'Fifteen projects. Start with the Mario Kart one.' },
   { href: '/experience', label: 'Experience', th: 'Magnet, RBC, a stealth startup. Busy year.' },
   { href: '/writing', label: 'Writing', th: 'Co-op reports. Honest ones.' },
   { href: '/about', label: 'About', th: 'Ref, ump, hockey player. Also codes.' },

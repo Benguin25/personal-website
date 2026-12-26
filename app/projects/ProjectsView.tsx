@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import { projects, type Project } from '@/lib/content'
 import AttentionBox from '@/components/site/AttentionBox'
-import { ArrowUpRight, GitHubIcon, PlayIcon } from '@/components/site/Icons'
+import { ArrowUpRight, DownloadIcon, GitHubIcon, PlayIcon } from '@/components/site/Icons'
 
 type Cat = 'all' | 'ai' | 'web' | 'games'
 const CATS: Array<[Cat, string]> = [['all', 'All'], ['ai', 'AI'], ['web', 'Web apps'], ['games', 'Games']]
@@ -16,6 +16,7 @@ function Links({ p }: { p: Project }) {
       {p.youtube && <a className="yt" href={p.youtube} target="_blank" rel="noopener noreferrer"><PlayIcon size={13} color="currentColor" />Watch demo</a>}
       {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer"><GitHubIcon size={15} />Code</a>}
       {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer"><ArrowUpRight />Live site</a>}
+      {p.download && <a href={p.download}><DownloadIcon />Download for Windows</a>}
     </div>
   )
 }

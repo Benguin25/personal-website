@@ -19,3 +19,7 @@ export const PlayIcon = ({ size = 16, color = '#fff' }: P & { color?: string }) 
 export const ArrowUpRight = ({ size = 14 }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
 )
+
+export const DownloadIcon = ({ size = 14 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+)

@@ -17,6 +17,7 @@ export type Project = {
   github?: string
   youtube?: string
   live?: string
+  download?: string
   th: string
   // Short line for the homepage demo card.
   tagline?: string
@@ -60,6 +61,16 @@ export const projects: Project[] = [
     th: 'Call in a pothole, get a ticket.',
     tagline: 'Voice agent for city service requests',
     featured: true,
+  },
+  {
+    title: 'Lowkey',
+    image: '/images/lowkey.webp',
+    description: 'A moving wallpaper app for Windows. 32 live-drawn scenes that can react to your music and mouse, in a download of about 250 KB.',
+    tags: ['C++17', 'Direct3D 11', 'HLSL', 'Win32', 'WASAPI'],
+    categories: [],
+    github: 'https://github.com/Benguin25/lowkey',
+    download: 'https://github.com/Benguin25/lowkey/raw/main/download/Lowkey.zip',
+    th: 'Your wallpaper heard the beat drop.',
   },
   {
     title: 'NephroRx',

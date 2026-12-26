@@ -27,7 +27,7 @@ export default function Home() {
           <h1>Ben Probert</h1>
           <p className="intro"><b>CS at the University of Guelph</b>, statistics minor. I build AI agents, full-stack apps and games.</p>
           <div className="btns">
-            <Link className="cta pri" href="/projects" data-name="View projects" data-th="Fourteen projects. Start with the Mario Kart one.">View projects</Link>
+            <Link className="cta pri" href="/projects" data-name="View projects" data-th="Fifteen projects. Start with the Mario Kart one.">View projects</Link>
             <a className="cta alt" href={LINKS.resume} target="_blank" rel="noopener noreferrer" data-name="Resume (hero)" data-th="One page. He kept it tight.">Resume</a>
             <Socials />
           </div>
@@ -48,7 +48,7 @@ export default function Home() {
 
         {/* row 2 */}
         <section className="tile" style={s(12)}>
-          <div className="th"><h2>Project demos</h2><Link href="/projects" data-name="All projects link" data-th="All fourteen projects live here.">All projects →</Link></div>
+          <div className="th"><h2>Project demos</h2><Link href="/projects" data-name="All projects link" data-th="All fifteen projects live here.">All projects →</Link></div>
           <div className="demos">
             {demos.map((p) => (
               <a key={p.title} className="demo" href={p.youtube} target="_blank" rel="noopener noreferrer" data-name={`${p.title} demo`} data-th={p.th}>
