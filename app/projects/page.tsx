@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, Github, X, Youtube } from 'lucide-react'
+import { Download, ExternalLink, Github, X, Youtube } from 'lucide-react'
 
 export default function Projects() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null)
@@ -34,6 +34,18 @@ export default function Projects() {
       live: 'https://reservely.ca/for-businesses',
       technologies: ['React', 'Node.js', 'Supabase', 'Founder'],
       color: 'from-purple-500 to-blue-500'
+    },
+    {
+      title: 'Lowkey',
+      description: 'A lightweight moving wallpaper app for Windows, with live-drawn scenes that can react to your music and mouse.',
+      longDescription: 'Lowkey is a native Windows 10 and 11 app designed so you barely notice it running. Its 32 built-in scenes are drawn live by shaders, and it plays your own videos and GIFs too. Music scenes follow whatever your PC is playing through real-time frequency analysis and beat tracking, without using the microphone or recording anything. It supports multiple monitors and stops drawing when windows cover the wallpaper, all in a download of about 250 KB.',
+      image: '/images/lowkey.webp',
+      imageAlt: 'Nine Lowkey wallpaper scenes, including a neon city skyline, a turntable, a coral reef and an aurora over mountains',
+      objectFit: 'contain-full',
+      github: 'https://github.com/Benguin25/lowkey',
+      download: 'https://github.com/Benguin25/lowkey/raw/main/download/Lowkey.zip',
+      technologies: ['C++17', 'Win32', 'Direct3D 11', 'HLSL', 'Media Foundation', 'Direct2D', 'WASAPI'],
+      color: 'from-indigo-500 to-teal-500'
     },
     {
       title: 'Relay311',
@@ -289,6 +301,20 @@ export default function Projects() {
                           </motion.a>
                         )}
 
+                        {project.download && (
+                          <motion.a
+                            href={project.download}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl font-medium text-sm transition-colors"
+                          >
+                            <Download size={16} />
+                            Download for Windows
+                          </motion.a>
+                        )}
+
                         {project.youtube && (
                           <motion.a
                             href={project.youtube}
@@ -333,13 +359,13 @@ export default function Projects() {
                       ) : (
                         <button
                           type="button"
-                          onClick={() => setSelectedImage({ src: project.image, alt: project.title })}
+                          onClick={() => setSelectedImage({ src: project.image, alt: project.imageAlt ?? project.title })}
                           className="relative block w-full h-full cursor-zoom-in"
                           aria-label={`View ${project.title} image fullscreen`}
                         >
                           <img
                             src={project.image}
-                            alt={project.title}
+                            alt={project.imageAlt ?? project.title}
                             className={`w-full h-full ${project.objectFit === 'contain' ? 'object-contain p-4' : project.objectFit === 'contain-full' ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover:scale-[1.03]`}
                             loading="lazy"
                           />
